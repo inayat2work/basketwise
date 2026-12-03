@@ -428,6 +428,7 @@
       </div>
       <div class="datepill" id="datepill">—</div>
     </div>
+    <div id="livechip" style="display:none;margin:6px 0 0;font-size:11px;font-weight:700;letter-spacing:.02em;color:#f4f1e7;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.30);border-radius:999px;padding:3px 10px;width:max-content"></div>
 
     <div class="searchblock">
       <label class="slbl">What do you want to buy?</label>
@@ -1052,17 +1053,28 @@ function appLink(url, pkg){
          ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
 }
 /* ---------------- LIVE PRICES --------------------------------
-   A scheduled job re-reads each product page every 10 minutes and
-   writes live/prices.json next to this app. We read that file on load:
-   it is served with CORS *, so the browser is allowed to read it.
+   A scheduled job re-reads each product page every few minutes and
+   writes prices.json at the top of this website. We read that file on
+   load — same origin, so there is no CORS problem at all.
    If it is missing or old, every figure falls back to the built-in
    list and the age badge tells the truth.                              */
 var LIVE = { updated: null, prices: {} };
 
+/* the scheduled job writes prices.json at the top of the repo (README);
+   live/prices.json is also accepted, so either layout works */
+var LIVE_FEEDS = ['prices.json', 'live/prices.json'];
+
 function loadLivePrices(){
-  var url = 'live/prices.json';
-  return fetch(url, { cache: 'no-store' })
-    .then(function(r){ if (!r.ok) throw new Error('no feed'); return r.json(); })
+  var i = 0;
+  function next(){
+    if (i >= LIVE_FEEDS.length) return Promise.reject(new Error('no feed'));
+    /* the ?v= stamp dodges the phone's cache so a fresh figure shows up */
+    var url = LIVE_FEEDS[i++] + '?v=' + Math.floor(Date.now() / 60000);
+    return fetch(url, { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('no feed'); return r.json(); })
+      .catch(next);
+  }
+  return next()
     .then(function(j){
       if (!j || !j.prices) throw new Error('bad feed');
       LIVE = j;
@@ -1087,6 +1099,8 @@ function applyLivePrices(){
       p.links = p.links || {}; p.refs = p.refs || {};
       p.links[v.store] = v.url;
       p.refs[v.store]  = v.name || p.refs[v.store] || p.name;
+      p.fresh = p.fresh || {};
+      p.fresh[v.store] = LIVE.updated;
       if (!p.freshAt || p.freshAt < LIVE.updated) p.freshAt = LIVE.updated;
     });
   });
@@ -1102,10 +1116,27 @@ function liveStatus(){
            text: mins < 1 ? 'just now' : (mins < 60 ? mins + ' min ago' : Math.floor(mins/60) + ' h ago') };
 }
 
+/* a tiny honest chip on the home screen: is the price bot alive? */
+function renderLiveChip(){
+  var el = document.getElementById('livechip');
+  if (!el) return;
+  var s = liveStatus();
+  if (!s){
+    el.style.display = 'none';
+    return;
+  }
+  /* a plain coloured dot, so it shows on every phone font */
+  var col = s.mins < 15 ? '#7bf0b8' : (s.mins < 90 ? '#ffd166' : '#ff8a7a');
+  el.style.display = '';
+  el.innerHTML = '<span style="color:' + col + ';font-size:13px;line-height:1">\u25cf</span> Prices checked ' + s.text;
+}
+
 /* how old is a captured price?  She should never have to wonder. */
 function priceAge(stamp){
   if (!stamp) return '';
-  var then = new Date(String(stamp).slice(0,10) + 'T08:00:00');
+  var txt = String(stamp);
+  /* a real timestamp keeps its time; a bare date counts from that morning */
+  var then = new Date(txt.indexOf('T') !== -1 || txt.indexOf(':') !== -1 ? txt : txt.slice(0,10) + 'T08:00:00');
   if (isNaN(then.getTime())) return '';
   var mins = Math.floor((Date.now() - then.getTime()) / 60000);
   if (mins < 1)    return 'just now';
@@ -1117,17 +1148,25 @@ function priceAge(stamp){
   if (days < 30)   return days + ' days old';
   return Math.floor(days / 30) + ' month(s) old';
 }
-function freshestStamp(p){
-  if (p && p.freshAt) return p.freshAt;
-  if (p && p.verified) return p.verified;
-  return null;
+function freshestStamp(p, storeKey){
+  /* live-read stamps are per store, so a fresh LuLu reading never
+     makes a stale Carrefour figure look fresh */
+  if (!p) return null;
+  if (storeKey && p.fresh){
+    if (p.fresh[storeKey]) return p.fresh[storeKey];
+    return p.verified || null;          /* this store was never live-read */
+  }
+  if (storeKey) return p.verified || null;
+  return p.freshAt || p.verified || null;
 }
 function ageColour(stamp){
-  var then = new Date(String(stamp || '').slice(0,10) + 'T08:00:00');
+  var txt = String(stamp || '');
+  if (!txt) return '#8a958e';
+  var then = new Date(txt.indexOf('T') !== -1 || txt.indexOf(':') !== -1 ? txt : txt.slice(0,10) + 'T08:00:00');
   if (isNaN(then.getTime())) return '#8a958e';
-  var days = (Date.now() - then.getTime()) / 86400000;
-  if (days < 1) return '#1e7d5c';
-  if (days < 3) return '#a4700f';
+  var mins = (Date.now() - then.getTime()) / 60000;
+  if (mins < 90)  return '#1e7d5c';   /* live from the reader */
+  if (mins < 4320) return '#a4700f';  /* captured today / this week */
   return '#c0392b';
 }
 function storeLink(key){ var s = storeByKey(key); return (s && s.url) || ''; }
@@ -1893,7 +1932,7 @@ function renderSearchResults(){
     '<div class="vlbl">Buy each item here</div>' +
     '<div class="vsub" style="font-size:12.5px;line-height:1.7;margin-top:6px">' + where + '</div>' +
     '<div style="margin-top:7px;font-size:10.5px;line-height:1.5;background:rgba(255,255,255,.10);border-radius:8px;padding:6px 9px">' +
-      (function(){ var s = liveStatus(); if (!s) return '\u23f1 Prices come straight from each store\'s product page \u2014 tap <b>Open exact product</b> for the store\'s own price at that second.'; var dot = s.mins < 15 ? '\ud83d\udfe2' : (s.mins < 90 ? '\ud83d\udfe1' : '\ud83d\udd34'); return dot + ' <b>Live prices</b> \u2014 refreshed ' + s.text + '. Tap <b>Open exact product</b> for the store\'s own price at that second.'; })() +
+      (function(){ var s = liveStatus(); if (!s) return '\u23f1 Prices come straight from each store\'s product page \u2014 tap <b>Open exact product</b> for the store\'s own price at that second.'; var col = s.mins < 15 ? '#7bf0b8' : (s.mins < 90 ? '#ffd166' : '#ff8a7a'); var dot = '<span style="color:' + col + ';font-size:12px;line-height:1">\u25cf</span>'; return dot + ' <b>Live prices</b> \u2014 refreshed ' + s.text + '. Tap <b>Open exact product</b> for the store\'s own price at that second.'; })() +
     '</div>' +
     '<div class="vpay">AED ' + aedShort(totalPay) + '<small>total after card offers · full price AED ' + aedShort(totalList) +
       (totalSave > 0.5 ? ' · you save AED ' + aedShort(totalSave) : '') +
@@ -1945,7 +1984,7 @@ function renderSearchResults(){
         : '<span style="color:#9aa69f">no card offer</span>';
       return '<div class="prow' + (isWin ? ' win' : '') + '"' + (r.exact ? ' data-go="' + esc(r.url) + '" style="cursor:pointer"' : '') + ' role="link" tabindex="0">' +
         '<div class="rn"><b>' + esc(r.store.name) + (isWin ? '<span class="winbadge">CHEAPEST</span>' : '') + '</b>' +
-          '<span>' + (r.exact ? '🔗 ' + esc(r.ref || p.name) : esc('no exact page — opens a search')) + (function(){ var st = freshestStamp(p); return st ? ' <span style="color:' + ageColour(st) + ';font-weight:700">✓ price ' + priceAge(st) + '</span>' : ''; })() +
+          '<span>' + (r.exact ? '🔗 ' + esc(r.ref || p.name) : esc('no exact page — opens a search')) + (function(){ var st = freshestStamp(p, r.store.key); return st ? ' <span style="color:' + ageColour(st) + ';font-weight:700">✓ price ' + priceAge(st) + '</span>' : ''; })() +
           (r.store.free ? '<span style="display:block;color:#8a958e;font-size:10px">🚚 ' + esc(r.store.free) + '</span>' : '') + '</span></div>' +
         '<div class="rp"><b>AED ' + aedShort(r.pay) + '</b>' + saveTxt + '</div>' +
         '<a class="buybtn' + (isWin ? '' : ' ghost') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + (r.exact ? 'Open exact product' : 'Search') + ' ↗</a>' +
@@ -2523,6 +2562,7 @@ function bindGlobal(){
    ===================================================================== */
 function renderAll(){
   renderDate();
+  renderLiveChip();
   renderBest();
   renderWalletChips();
   renderSuggestionChips();
@@ -2539,6 +2579,7 @@ function renderAll(){
 /* re-run everything after the live prices land */
 window.__reRender = function(){
   try {
+    renderLiveChip();
     renderSearchResults();
     renderResults();
     if (typeof renderTray === 'function') renderTray();
@@ -2558,5 +2599,5 @@ loadLivePrices().then(function(ok){
 });
 
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a644c9fca856769e',t:'MTc5NjMyNDE2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a644c9fca856769e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
