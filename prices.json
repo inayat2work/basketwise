@@ -1,0 +1,222 @@
+{
+ "updated": "2026-12-03T18:22:59.937Z",
+ "note": "Live prices read straight from each store product page.",
+ "prices": {
+  "egg_tamam|lulu": {
+   "price": 14.9,
+   "name": "Al Tamam Medium White Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
+  },
+  "egg_fadeel|lulu": {
+   "price": 17.95,
+   "name": "Al Fadeel Medium White Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-fadeel-white-eggs-medium-30-pcs/p/1930245/"
+  },
+  "egg_balad|lulu": {
+   "price": 17.5,
+   "name": "Al Balad Indian White Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-balad-indian-fresh-white-eggs-30-pcs/p/1949024/"
+  },
+  "egg_saha_m|lulu": {
+   "price": 21.95,
+   "name": "Saha Medium White Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/saha-eggs-medium-30-pcs/p/48882/"
+  },
+  "egg_saha_l|lulu": {
+   "price": 23.2,
+   "name": "Saha Large White Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/saha-white-eggs-large-30-pcs/p/78573/"
+  },
+  "egg_alain|lulu": {
+   "price": 23.2,
+   "name": "Al Ain Farms Medium Eggs 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-ain-farms-white-eggs-medium-30-pcs/p/99483/"
+  },
+  "egg_alain|noonminutes": {
+   "price": 23.95,
+   "name": "Al Ain Farms Medium Eggs 30 pcs",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z78626810767DCA2C51E0Z-1/"
+  },
+  "egg_lulu_l|lulu": {
+   "price": 24.5,
+   "name": "LuLu White Eggs Large 30 pcs",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/lulu-white-eggs-large-30-pcs/p/625366/"
+  },
+  "milk_almarai|lulu": {
+   "price": 7.5,
+   "name": "Almarai Fresh Milk 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/almarai-fresh-milk-full-fat-1-litre/p/7549/"
+  },
+  "milk_alain|noonminutes": {
+   "price": 7.1,
+   "name": "Al Ain Farms Fresh Milk 1 L",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z50D695148125873D5D7DZ-1/"
+  },
+  "ulmilk_hayatna|lulu": {
+   "price": 4.75,
+   "name": "Hayatna Long Life Milk 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
+  },
+  "ulmilk_alm4|lulu": {
+   "price": 16.5,
+   "name": "Almarai Long Life Milk 4 x 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
+  },
+  "rice_mahin|lulu": {
+   "price": 24.95,
+   "name": "Mahin Basmati Rice 5 kg",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
+  },
+  "rice_daawat5|lulu": {
+   "price": 29.95,
+   "name": "Daawat Devaaya Basmati Rice 5 kg",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/"
+  },
+  "rice_daawat5|noonminutes": {
+   "price": 28.7,
+   "name": "Daawat Devaaya Basmati Rice 5 kg",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
+  },
+  "oil_lulu5|lulu": {
+   "price": 58.9,
+   "name": "LuLu Sunflower Oil 5 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
+  },
+  "oil_rahaf15|lulu": {
+   "price": 13.9,
+   "name": "Rahaf Sunflower Oil 1.5 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"
+  },
+  "oil_sunking15|lulu": {
+   "price": 13.9,
+   "name": "Sun King Sunflower Oil 1.5 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
+  },
+  "oil_lulu4|lulu": {
+   "price": 39.9,
+   "name": "LuLu Sunflower Oil 4 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"
+  },
+  "chick_asaffa|lulu": {
+   "price": 23.95,
+   "name": "A'Saffa Chicken Breast 500 g",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/asaffa-fresh-chicken-breast-bonelessskinless-500-g/p/328355/"
+  },
+  "chick_alyoum|lulu": {
+   "price": 25.95,
+   "name": "Alyoum Chicken Breast 500 g",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/alyoum-fresh-chicken-breast-fillet-500-g/p/2108937/?convtobuom=1"
+  },
+  "chick_khazna|lulu": {
+   "price": 26.5,
+   "name": "Al Khazna Chicken Breast 500 g",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-khazna-fresh-chicken-breast-boneless-500-g/p/441489/?convtobuom=1"
+  },
+  "tis_homemate|lulu": {
+   "price": 9.8,
+   "name": "Home Mate Facial Tissue 5 x 150",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"
+  },
+  "tis_scott|lulu": {
+   "price": 14.9,
+   "name": "Scott Facial Tissue 5 x 190",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"
+  },
+  "tis_kleenex|lulu": {
+   "price": 12.9,
+   "name": "Kleenex Facial Tissue 5 x 170",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"
+  },
+  "rice5|lulu": {
+   "price": 24.95,
+   "name": "Basmati rice 5 kg",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
+  },
+  "rice5|noonminutes": {
+   "price": 28.7,
+   "name": "Basmati rice 5 kg",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
+  },
+  "eggs30|lulu": {
+   "price": 14.9,
+   "name": "Eggs, tray of 30",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
+  },
+  "eggs30|noonminutes": {
+   "price": 23.95,
+   "name": "Eggs, tray of 30",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z78626810767DCA2C51E0Z-1/"
+  },
+  "milk1|lulu": {
+   "price": 7.5,
+   "name": "Fresh milk 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/almarai-fresh-milk-full-fat-1-litre/p/7549/"
+  },
+  "milk1|noonminutes": {
+   "price": 7.1,
+   "name": "Fresh milk 1 L",
+   "store": "noonminutes",
+   "url": "https://minutes.noon.com/uae-en/now-product/Z50D695148125873D5D7DZ-1/"
+  },
+  "ulmilk1|lulu": {
+   "price": 4.75,
+   "name": "Long life milk 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
+  },
+  "ulmilk4|lulu": {
+   "price": 16.5,
+   "name": "Long life milk 4 x 1 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
+  },
+  "oil5|lulu": {
+   "price": 58.9,
+   "name": "Sunflower oil 5 L",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
+  },
+  "chicken|lulu": {
+   "price": 23.95,
+   "name": "Chicken breast 500 g",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/asaffa-fresh-chicken-breast-bonelessskinless-500-g/p/328355/"
+  },
+  "tissue|lulu": {
+   "price": 9.8,
+   "name": "Facial tissue, 5 boxes",
+   "store": "lulu",
+   "url": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"
+  }
+ }
+}

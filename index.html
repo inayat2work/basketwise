@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d5c47">
+<meta name="description" content="One screen for the best grocery, household and food offer across noon, Amazon, Carrefour, LuLu, Coop and delivery apps.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BasketWise">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%0A%3Crect width=%22192%22 height=%22192%22 rx=%2244%22 fill=%22%230d5c47%22/%3E%0A%3Cpath d=%22M96 42c-3 0-5.4 2.4-5.4 5.4v6.1H60.8c-3.6 0-6.2 3.4-5.2 6.8l11.6 55c.5 2.4 2.6 4.1 5.1 4.1h47.4c2.5 0 4.6-1.7 5.1-4.1l11.6-55c.8-3.4-1.7-6.8-5.2-6.8h-29.8v-6.1c0-3-2.4-5.4-5.4-5.4zm0 11.5v.1zM72.6 65h46.8l-9.6 45.5H82.2z%22 fill=%22%23faf6ee%22/%3E%0A%3Ccircle cx=%2284%22 cy=%22128%22 r=%228.5%22 fill=%22%23e2a63d%22/%3E%0A%3Ccircle cx=%22108%22 cy=%22128%22 r=%228.5%22 fill=%22%23e2a63d%22/%3E%0A%3Cpath d=%22M74 60h44%22 stroke=%22%23e2a63d%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%0A%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22%3E%0A%3Crect width=%22192%22 height=%22192%22 rx=%2244%22 fill=%22%230d5c47%22/%3E%0A%3Cpath d=%22M96 42c-3 0-5.4 2.4-5.4 5.4v6.1H60.8c-3.6 0-6.2 3.4-5.2 6.8l11.6 55c.5 2.4 2.6 4.1 5.1 4.1h47.4c2.5 0 4.6-1.7 5.1-4.1l11.6-55c.8-3.4-1.7-6.8-5.2-6.8h-29.8v-6.1c0-3-2.4-5.4-5.4-5.4zm0 11.5v.1zM72.6 65h46.8l-9.6 45.5H82.2z%22 fill=%22%23faf6ee%22/%3E%0A%3Ccircle cx=%2284%22 cy=%22128%22 r=%228.5%22 fill=%22%23e2a63d%22/%3E%0A%3Ccircle cx=%22108%22 cy=%22128%22 r=%228.5%22 fill=%22%23e2a63d%22/%3E%0A%3Cpath d=%22M74 60h44%22 stroke=%22%23e2a63d%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%0A%3C/svg%3E">
+<meta name="application-name" content="BasketWise">
+<title>BasketWise · Family Deal Finder</title>
+<style>
+  :root{
+    --green:#0d5c47; --green2:#0f7357; --gold:#e2a63d; --gold-soft:#f6dfae;
+    --cream:#faf6ee; --card:#ffffff; --ink:#1c2a26; --muted:#6b7a74;
+    --line:#e8e1d3; --red:#c0392b; --ok:#1e7d5c; --radius:18px;
+    --shadow:0 10px 30px rgba(22,54,44,.08), 0 2px 6px rgba(22,54,44,.05);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--cream); color:var(--ink); font-size:15px; line-height:1.45;
+    padding-bottom:86px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 320px at 85% -60%, rgba(226,166,61,.35), transparent 60%),
+      radial-gradient(700px 260px at -10% 120%, rgba(255,255,255,.10), transparent 60%),
+      linear-gradient(140deg,#0b4d3b 0%, #0d5c47 45%, #12735a 100%);
+    color:#fdfaf2; padding:20px 0 26px; border-radius:0 0 30px 30px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; opacity:.07; pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'><path d='M28 4l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='white'/></svg>");
+    background-size:56px 56px;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .logo{
+    width:44px;height:44px;border-radius:14px;background:linear-gradient(150deg,var(--gold),#c98a1f);
+    display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);
+  }
+  .brand h1{font-size:21px;margin:0;letter-spacing:.2px;font-weight:750}
+  .brand p{margin:1px 0 0;font-size:12px;opacity:.8;letter-spacing:.4px}
+  .datepill{margin-left:auto;font-size:11.5px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+    padding:6px 11px;border-radius:99px;white-space:nowrap;backdrop-filter:blur(4px)}
+
+  .bestcard{
+    margin-top:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+    border-radius:20px;padding:14px 16px;backdrop-filter:blur(6px);
+  }
+  .bestcard .lbl{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-soft);font-weight:700;display:flex;align-items:center;gap:6px}
+  .bestcard .main{display:flex;align-items:center;gap:12px;margin-top:8px}
+  .bestcard .main .txt{flex:1;min-width:0}
+  .bestcard .big{font-size:17px;font-weight:750;line-height:1.25}
+  .bestcard .sub{font-size:12.5px;opacity:.85;margin-top:3px}
+  .bestcard .money{text-align:right;white-space:nowrap}
+  .bestcard .money b{font-size:24px;letter-spacing:-.5px}
+  .bestcard .money span{display:block;font-size:11px;opacity:.8}
+
+  /* Amount controls */
+  .amountbox{margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:14px}
+  .amountbox label{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .amountrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+  .amountrow .aed{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:12px;
+    padding:10px 13px;font-weight:700;font-size:15px}
+  .amountrow input[type=number]{
+    flex:1;min-width:0;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.25);color:#fff;
+    border-radius:12px;padding:10px 13px;font-size:18px;font-weight:750;outline:none;font-family:inherit;
+  }
+  .quick{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+  .quick button{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:99px;
+    padding:6px 13px;font-size:12.5px;font-family:inherit;cursor:pointer;font-weight:600;
+  }
+  .quick button.on{background:var(--gold);border-color:var(--gold);color:#232016}
+  .walletline{margin-top:11px;display:flex;align-items:center;gap:7px;font-size:12px;opacity:.9;flex-wrap:wrap}
+  .chip-mini{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:99px;font-size:11px}
+  .linkbtn{background:none;border:none;color:var(--gold-soft);font-size:12px;font-weight:700;cursor:pointer;padding:0;font-family:inherit;text-decoration:underline;text-underline-offset:2px}
+
+  /* ---------- Search panel ---------- */
+  .searchblock{margin-top:16px}
+  .searchblock .slbl{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);font-weight:750}
+  .searchrow{display:flex;gap:8px;margin-top:7px}
+  .searchrow input{
+    flex:1;min-width:0;background:#fff;border:1px solid #fff;border-radius:13px;padding:12px 14px;
+    font-size:15px;font-family:inherit;color:var(--ink);outline:none;box-shadow:0 4px 14px rgba(0,0,0,.12);
+  }
+  .searchrow input::placeholder{color:#9aa69f}
+  .addprod{
+    width:48px;flex:0 0 auto;border-radius:13px;border:1px solid rgba(255,255,255,.35);
+    background:var(--gold);color:#241d0c;font-size:24px;font-weight:700;line-height:1;cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;box-shadow:0 4px 14px rgba(226,166,61,.35);
+  }
+  .addprod:active{transform:scale(.95)}
+  .sugg{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+  .sugg button{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fdfaf2;border-radius:99px;
+    padding:5px 11px;font-size:11.5px;font-family:inherit;cursor:pointer;font-weight:600;
+  }
+  .sugg button:active{background:var(--gold);color:#241d0c}
+  .tray{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .tray .titem{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.95);color:var(--ink);
+    border-radius:99px;padding:6px 8px 6px 11px;font-size:12.5px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.14);
+  }
+  .tray .titem .x{
+    width:18px;height:18px;border-radius:50%;border:none;background:#e8e1d3;color:#5d6b64;font-size:12px;
+    font-weight:800;cursor:pointer;display:grid;place-items:center;font-family:inherit;padding:0;line-height:1;
+  }
+  .traybtns{display:flex;gap:8px;margin-top:10px}
+  .traybtns button{
+    flex:1;border-radius:12px;padding:11px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;border:none;
+  }
+  .go{background:var(--gold);color:#241d0c;box-shadow:0 5px 16px rgba(226,166,61,.4)}
+  .clr{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)!important;color:#fdfaf2;flex:0 0 90px}
+
+  /* ---------- Sections ---------- */
+  main{padding-top:18px}
+  .tabpane{display:none}
+  .tabpane.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+  .sechead h2{font-size:16.5px;margin:0;letter-spacing:.1px}
+  .sechead .hint{font-size:11.5px;color:var(--muted)}
+
+  /* Result rows */
+  .reslist{display:flex;flex-direction:column;gap:10px}
+  .res{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;
+    box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;position:relative;
+  }
+  .res.top{border:1.5px solid var(--gold);box-shadow:0 12px 34px rgba(226,166,61,.22), 0 2px 6px rgba(22,54,44,.05)}
+  .tile{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+    font-weight:800;font-size:11px;letter-spacing:.2px;overflow:hidden;text-align:center;line-height:1.05;padding:4px;
+  }
+  .res .body{flex:1;min-width:0}
+  .res .store{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .res .title{font-size:14.5px;font-weight:700;margin-top:2px}
+  .res .meta{font-size:12px;color:var(--muted);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2.5px 8px;border-radius:99px;border:1px solid var(--line);background:#fbf9f4;color:#5d6b64}
+  .tag.gold{background:#fdf3dc;border-color:#ecd39a;color:#8a6414}
+  .tag.green{background:#e8f4ee;border-color:#bfdccd;color:#186a4d}
+  .tag.red{background:#fbebea;border-color:#f0c2bd;color:#9c2f23}
+  .tag.blue{background:#e9f0f8;border-color:#c4d5e8;color:#1f4f7d}
+  .res .right{text-align:right;flex:0 0 auto;min-width:84px}
+  .res .eff{font-size:19px;font-weight:800;letter-spacing:-.4px}
+  .res .save{font-size:11px;font-weight:800;color:var(--ok);margin-top:1px}
+  .res .pct{font-size:10.5px;color:var(--muted);margin-top:1px}
+  .bestbadge{
+    position:absolute;top:-9px;left:14px;background:linear-gradient(120deg,var(--gold),#cf8f25);color:#241d0c;
+    font-size:9.5px;font-weight:800;letter-spacing:1.4px;padding:3px 9px;border-radius:99px;
+    box-shadow:0 3px 8px rgba(226,166,61,.4);
+  }
+  .res .alt{font-size:11.5px;color:var(--muted);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+  .res.expiredish{opacity:.72}
+
+  .notice{
+    background:#fff8e8;border:1px solid #efdca8;color:#6d5413;border-radius:14px;padding:10px 13px;
+    font-size:12px;margin-top:12px;display:flex;gap:8px;align-items:flex-start;
+  }
+  .notice b{color:#57430d}
+
+  /* ---------- Offers tab ---------- */
+  .filters{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{
+    white-space:nowrap;border:1px solid var(--line);background:#fff;color:#4b5b54;padding:7px 13px;border-radius:99px;
+    font-size:12.5px;font-family:inherit;font-weight:650;cursor:pointer;
+  }
+  .filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+  .searchbar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:12px}
+  .searchbar input{border:none;outline:none;flex:1;font-size:14px;background:none;font-family:inherit;color:var(--ink)}
+
+  .offer{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);
+  }
+  .offer .toprow{display:flex;gap:10px;align-items:flex-start}
+  .offer .who{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .offer .deal{font-size:14.5px;font-weight:750;margin-top:2px;line-height:1.3}
+  .offer .pctbadge{
+    margin-left:auto;flex:0 0 auto;background:var(--green);color:#fff;font-weight:800;font-size:14px;
+    border-radius:11px;padding:6px 10px;letter-spacing:-.3px;white-space:nowrap;
+  }
+  .offer .pctbadge.big{background:linear-gradient(130deg,#a8341f,#c0392b)}
+  .offer .pctbadge.var{background:#5d6b64;font-size:10px;letter-spacing:.6px;padding:8px 9px}
+  .offer .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .offer .codebar{display:flex;align-items:center;gap:8px;margin-top:10px;background:#f4f1e8;border:1px dashed #cfc5ad;border-radius:11px;padding:8px 10px}
+  .offer .codebar .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:14px;letter-spacing:1.5px;flex:1;overflow:hidden;text-overflow:ellipsis}
+  .offer .codebar button{background:var(--green);color:#fff;border:none;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer}
+  .offer .notes{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .offer .src{font-size:10.5px;color:#9aa69f;margin-top:6px}
+  .offer .fold{cursor:pointer}
+  details.more{margin-top:8px}
+  details.more summary{font-size:11.5px;color:var(--green2);font-weight:700;cursor:pointer;list-style:none}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary:after{content:" ▾"}
+  details.more[open] summary:after{content:" ▴"}
+
+  /* ---------- Cards tab ---------- */
+  .carditem{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:11px;box-shadow:var(--shadow);overflow:hidden}
+  .cardhead{display:flex;align-items:center;gap:12px;padding:13px 14px}
+  .banktile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:0 0 auto;letter-spacing:.5px}
+  .cardhead .nm{flex:1;min-width:0}
+  .cardhead .nm b{display:block;font-size:14.5px}
+  .cardhead .nm span{font-size:11.5px;color:var(--muted)}
+  .switch{position:relative;width:46px;height:27px;flex:0 0 auto;cursor:pointer}
+  .switch input{opacity:0;width:0;height:0;position:absolute}
+  .sl{position:absolute;inset:0;background:#d8d2c4;border-radius:99px;transition:.2s}
+  .sl:before{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .switch input:checked + .sl{background:var(--green)}
+  .switch input:checked + .sl:before{transform:translateX(19px)}
+  .cardbody{padding:0 14px 14px;font-size:12.5px;color:var(--muted)}
+  .rate{display:inline-flex;align-items:center;gap:6px;background:#e8f4ee;color:#186a4d;border:1px solid #bfdccd;font-weight:750;font-size:12px;border-radius:8px;padding:3px 9px;margin-right:6px}
+  .capbox{display:flex;align-items:center;gap:8px;margin-top:10px;background:#faf7ef;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:12px}
+  .capbox input{width:78px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:inherit;font-size:13px;outline:none;background:#fff}
+
+  /* ---------- Codes tab ---------- */
+  .codewrap{display:flex;flex-direction:column;gap:10px}
+  .codecard{background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 13px;box-shadow:var(--shadow);display:flex;gap:11px;align-items:center}
+  .codeticket{width:40px;height:40px;border-radius:10px;background:#fdf3dc;display:grid;place-items:center;flex:0 0 auto;font-size:18px}
+  .codecard .info{flex:1;min-width:0}
+  .codecard .c{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:15px;letter-spacing:1.6px}
+  .codecard .d{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .codecard button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:9px;padding:7px 12px;font-weight:750;font-size:12px;font-family:inherit;cursor:pointer}
+  .codecard button:active{background:var(--green);color:#fff}
+
+  .addbtn{
+    width:100%;margin-top:14px;border:1.5px dashed #b9ad92;background:#fbf7ee;color:#6d5c33;border-radius:14px;
+    padding:12px;font-family:inherit;font-size:13.5px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .ghost{background:none;border:none;color:var(--muted);font-size:11.5px;text-decoration:underline;cursor:pointer;font-family:inherit}
+
+  /* ---------- Bottom nav ---------- */
+  .tabbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:40;
+    background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  .tabbar .inner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+  .tabbtn{
+    background:none;border:none;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:6px 2px;color:#8a968f;font-size:10.5px;font-weight:650;cursor:pointer;border-radius:12px;
+  }
+  .tabbtn .ic{font-size:19px;line-height:1}
+  .tabbtn.on{color:var(--green)}
+  .tabbtn.on .ic{transform:translateY(-1px)}
+
+  /* ---------- Modal ---------- */
+  .modalback{position:fixed;inset:0;background:rgba(16,32,26,.5);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .modalback.open{display:flex}
+  .modal{
+    background:var(--cream);width:100%;max-width:720px;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));
+    max-height:88vh;overflow:auto;animation:up .25s ease;
+  }
+  @keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+  .modal h3{margin:0 0 12px;font-size:17px}
+  .frow{margin-bottom:10px}
+  .frow label{display:block;font-size:11.5px;font-weight:750;color:#5d6b64;margin-bottom:4px;letter-spacing:.3px}
+  .frow input,.frow select,.frow textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-family:inherit;font-size:14px;
+    background:#fff;outline:none;color:var(--ink);
+  }
+  .frow .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .dayspick{display:flex;gap:5px;flex-wrap:wrap}
+  .dayspick label{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 10px;font-size:11.5px;font-weight:650;cursor:pointer}
+  .dayspick input{width:auto;margin:0;accent-color:var(--green)}
+  .catpick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .catpick label{display:block;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 10px;font-size:12.5px;font-weight:650;cursor:pointer;transition:.15s}
+  .catpick input{position:absolute;opacity:0;width:0;height:0}
+  .catpick label:has(input:checked){background:#e8f4ee;border-color:#7fb89e;color:#14573f;box-shadow:inset 0 0 0 1px #7fb89e}
+  .modalactions{display:flex;gap:9px;margin-top:14px}
+  .modalactions button{flex:1;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;font-weight:750;cursor:pointer;border:none}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-ghost{background:#fff;border:1px solid var(--line)!important;color:#4b5b54}
+
+  #toast{
+    position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+    background:#1c2a26;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:650;z-index:80;
+    transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{color:#98a29c;font-size:10.5px;line-height:1.6;padding:26px 4px 10px;text-align:center}
+  footer b{color:#77837c}
+
+  .empty{background:#fff;border:1px dashed var(--line);border-radius:15px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+
+  /* ---------- Empty state & results ---------- */
+  .emptybox{
+    background:#fff;border:1px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;
+    color:var(--muted);font-size:13px;line-height:1.6;
+  }
+  .catsrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .catsrow button{
+    background:#f6f3ea;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:12.5px;
+    font-family:inherit;font-weight:700;color:#4b5b54;cursor:pointer;
+  }
+  .catsrow button:active{background:var(--green);color:#fff;border-color:var(--green)}
+
+  .verdict{
+    background:linear-gradient(135deg,#0d5c47,#12735a);color:#fdfaf2;border-radius:18px;padding:15px 16px;
+    margin-bottom:14px;box-shadow:0 10px 28px rgba(13,92,71,.25);
+  }
+  .verdict .vlbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);font-weight:800}
+  .verdict .vbig{font-size:17px;font-weight:800;margin-top:5px;line-height:1.3}
+  .verdict .vsub{font-size:12.5px;opacity:.9;margin-top:4px;line-height:1.45}
+  .verdict .vpay{font-size:23px;font-weight:800;letter-spacing:-.5px;margin-top:9px}
+  .verdict .vpay small{font-size:11px;font-weight:650;opacity:.85;display:block;letter-spacing:.3px}
+
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:11px;box-shadow:var(--shadow);overflow:hidden}
+  .pcard .ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #f2ece0}
+  .pcard .ph .ic{width:38px;height:38px;border-radius:11px;background:#f6f3ea;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+  .pcard .ph .nm{flex:1;min-width:0}
+  .pcard .ph .nm b{display:block;font-size:14.5px}
+  .pcard .ph .nm span{font-size:11.5px;color:var(--muted)}
+  .pcard .ph .x{background:none;border:none;color:#b3bcb6;font-size:19px;cursor:pointer;padding:2px 4px;font-family:inherit}
+
+  .prow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #f6f2e8;font-size:13px}
+  .prow:last-of-type{border-bottom:none}
+  .alsostores{margin:0 0 4px;padding:9px 14px 11px;border-top:1px dashed #e2e7e3}
+.aslbl{font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#9aa69f;margin-bottom:6px}
+.asrow{display:flex;align-items:center;gap:8px;padding:6px 0}
+.asn{flex:1;min-width:0;line-height:1.25}
+.asn b{display:block;font-size:12.5px;color:#4a564f}
+.asn span{display:block;font-size:10px;color:#a3ada7;margin-top:1px}
+.asp{font-size:11px;color:#a3ada7;font-style:italic;white-space:nowrap}
+.asbtn{flex:none;text-decoration:none;font-size:11px;font-weight:800;color:#5d6b63;border:1px solid #d6ddd8;background:#f7f9f7;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.asbtn:active{background:#eef2ef}
+.prow.win{background:#f2f9f5}
+  .prow .rn{flex:1;min-width:0}
+  .prow .rn b{display:block;font-size:13.5px;font-weight:700}
+  .prow .rn span{font-size:11px;color:var(--muted);display:block;margin-top:1px}
+  .prow .rp{text-align:right;white-space:nowrap}
+  .prow .rp b{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+  .prow .rp span{display:block;font-size:10.5px;color:var(--ok);font-weight:750}
+  .prow .rp .strike{color:#a8b2ac;text-decoration:line-through;font-weight:600}
+  .prow .winbadge{display:inline-block;background:var(--green);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;letter-spacing:.5px;margin-left:6px;vertical-align:2px}
+  .prow a.buybtn{
+    flex:0 0 auto;text-decoration:none;background:var(--green);color:#fff;border-radius:9px;padding:7px 10px;
+    font-size:11.5px;font-weight:800;white-space:nowrap;
+  }
+  .prow a.buybtn.ghost{background:#fff;color:var(--green);border:1px solid var(--green)}
+
+  .striphint{
+    padding:9px 14px;background:#fdf7e9;border-top:1px solid #f0e4c6;font-size:11.5px;color:#7a6320;
+    display:flex;gap:7px;align-items:flex-start;
+  }
+  .pfoot{padding:10px 14px;background:#faf8f2;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .pfoot .lbl{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#8a958e;font-weight:800;width:100%;margin-bottom:1px}
+
+  /* ---------- My list ---------- */
+  .totalscard{
+    background:linear-gradient(135deg,#0d5c47,#12735a);color:#fdfaf2;border-radius:18px;padding:15px 16px;margin-bottom:14px;
+    box-shadow:0 10px 28px rgba(13,92,71,.25);
+  }
+  .totalscard .row1{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .totalscard .lbl{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-soft);font-weight:750}
+  .totalscard .big{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
+  .totalscard .save{font-size:12.5px;font-weight:750;color:#ffe9b8;margin-top:2px}
+  .totalscard .cells{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+  .totalscard .cell{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:8px 10px}
+  .totalscard .cell b{display:block;font-size:15px}
+  .totalscard .cell span{font-size:10px;opacity:.82;letter-spacing:.4px}
+
+  .item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .item .head{display:flex;gap:10px;align-items:flex-start}
+  .item .catpill{
+    flex:0 0 auto;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#f4f1e8;border:1px solid var(--line);
+  }
+  .item .nm{flex:1;min-width:0}
+  .item .nm b{display:block;font-size:14.5px;line-height:1.3}
+  .item .nm span{font-size:11.5px;color:var(--muted)}
+  .item .price{text-align:right;flex:0 0 auto}
+  .item .price b{font-size:15px;font-weight:800}
+  .item .price span{display:block;font-size:10.5px;color:var(--muted)}
+  .route{
+    margin-top:10px;background:#f6f9f7;border:1px solid #dce8e1;border-radius:12px;padding:10px 12px;
+  }
+  .route .rlbl{font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;color:#4f7a68;font-weight:800}
+  .route .rmain{display:flex;align-items:center;gap:8px;margin-top:4px}
+  .route .rmain .rt{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.3}
+  .route .rmain .rp{font-size:14.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+  .route .rmain .rp small{display:block;font-size:10px;color:var(--ok);font-weight:750;text-align:right}
+  .route .alts{font-size:11.5px;color:var(--muted);margin-top:5px;border-top:1px dashed #dce8e1;padding-top:5px}
+  .item .actions{display:flex;gap:7px;margin-top:9px;justify-content:flex-end}
+  .item .actions button{
+    background:none;border:1px solid var(--line);border-radius:9px;padding:5px 11px;font-size:11.5px;font-weight:650;
+    color:#5d6b64;font-family:inherit;cursor:pointer;background:#fff;
+  }
+  .item .actions button.danger{color:#a4402f;border-color:#edd3cd}
+  .shoprow{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .shopbtn{
+    display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12.5px;font-weight:750;
+    padding:8px 13px;border-radius:10px;border:1px solid var(--green);color:var(--green);background:#fff;
+  }
+  .shopbtn.primary{background:var(--green);color:#fff}
+  .gobtn{
+    display:inline-block;margin-top:7px;text-decoration:none;font-size:10.5px;font-weight:800;letter-spacing:.3px;
+    padding:5px 9px;border-radius:8px;background:var(--green);color:#fff;white-space:nowrap;
+  }
+  .srclink{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:11.5px;font-weight:750;color:var(--green2);text-decoration:none}
+  .srclink:after{content:"↗"}
+  .minitag{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:10.5px;font-weight:700;color:#5d6b64;margin-right:4px}
+  .divider{height:1px;background:var(--line);margin:20px 0 14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h2.2l1.8 9.2a2 2 0 0 0 2 1.8h6.7a2 2 0 0 0 2-1.6L20.5 10H7.2" stroke="#241d0c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.4" cy="20.4" r="1.5" fill="#241d0c"/><circle cx="17.6" cy="20.4" r="1.5" fill="#241d0c"/></svg>
+      </div>
+      <div>
+        <h1>BasketWise</h1>
+        <p>ABU DHABI · SEARCH · COMPARE · BUY</p>
+      </div>
+      <div class="datepill" id="datepill">—</div>
+    </div>
+
+    <div class="searchblock">
+      <label class="slbl">What do you want to buy?</label>
+      <div class="searchrow">
+        <input id="q" type="search" autocomplete="off" placeholder="Type a product — rice, eggs, milk, detergent…">
+        <button class="addprod" id="addProd" title="Add another product">＋</button>
+      </div>
+      <div class="sugg" id="sugg"></div>
+      <div class="tray" id="tray"></div>
+      <div class="traybtns" id="traybtns"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= TAB: RESULTS (search & compare) ================= -->
+  <section class="tabpane active" id="tab-results">
+    <div id="resultsEmpty" class="emptybox">
+      <div style="font-size:34px;margin-bottom:6px">🔎</div>
+      <div style="font-weight:750;font-size:15px;margin-bottom:5px">Search a product above</div>
+      <div>Type “rice”, “eggs”, “milk”, “detergent” — or tap <b>＋</b> to add several items.<br>
+      The app finds the cheapest store, then adds the best card offer and voucher code on top.</div>
+      <div class="catsrow" id="quickCats"></div>
+    </div>
+    <div id="resultsWrap" style="display:none"></div>
+  </section>
+
+  <!-- ================= TAB: BEST DEAL ================= -->
+  <section class="tabpane" id="tab-deal">
+    <div class="sechead">
+      <h2>Head-to-head for your basket</h2>
+      <span class="hint" id="dealHint"></span>
+    </div>
+    <div class="reslist" id="results"></div>
+    <div class="notice">
+      <span>💡</span>
+      <div><b>How this works:</b> each store shows its best card offer or bank code for your basket, ranked by what you actually pay. Offers marked “today” only run on certain weekdays — the others can wait for their day.</div>
+    </div>
+    <div id="todayStrip"></div>
+  </section>
+
+  <!-- ================= TAB: OFFERS ================= -->
+  <section class="tabpane" id="tab-offers">
+    <div class="sechead">
+      <h2>Offer board</h2>
+      <span class="hint">tap to see terms</span>
+    </div>
+    <div class="searchbar">
+      <span>🔎</span>
+      <input id="search" placeholder="Search store or offer — e.g. Lulu, Thursday, 20%">
+    </div>
+    <div class="filters" id="storeFilters"></div>
+    <div id="offerList"></div>
+    <div class="divider"></div>
+    <div class="sechead">
+      <h2>Big-ticket deals</h2>
+      <span class="hint">50%+ or special catalogs</span>
+    </div>
+    <div id="bigDeals"></div>
+    <button class="addbtn" id="addOfferBtn">＋ Add an offer or code I found</button>
+  </section>
+
+  <!-- ================= TAB: CARDS ================= -->
+  <section class="tabpane" id="tab-cards">
+    <div class="sechead">
+      <h2>My wallet</h2>
+      <span class="hint">toggle what she holds</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 2px 12px">
+      Only switched-on cards are used in the comparison. Grocery rates and caps are monthly — that’s why the app shows what’s left.
+    </p>
+    <div id="cardsList"></div>
+    <div class="notice">
+      <span>⚠️</span>
+      <div>Bank rules change quietly. Caps, minimum spends and category codes (MCC) decide whether cashback really lands — the retailer’s MCC, not the shop name, is what the bank reads.</div>
+    </div>
+  </section>
+
+  <!-- ================= TAB: CODES ================= -->
+  <section class="tabpane" id="tab-codes">
+    <div class="sechead">
+      <h2>Voucher-code vault</h2>
+      <span class="hint">copy & paste at checkout</span>
+    </div>
+    <div class="codewrap" id="codesList"></div>
+    <button class="addbtn" id="addCodeBtn">＋ Add a code I found</button>
+    <div class="divider"></div>
+    <div class="sechead">
+      <h2>My custom offers</h2>
+      <span class="hint" id="customCount"></span>
+    </div>
+    <div id="customList"></div>
+    <div style="margin-top:14px;text-align:center"><button class="ghost" id="resetAll">Reset app to seeded data</button></div>
+  </section>
+
+  <footer>
+    <b>BasketWise</b> — a personal deal companion. Offers seeded 3 Dec 2026 from public bank &amp; retailer pages (ADCB, FAB, ADIB, Al Hilal, DIB, Lulu, Carrefour, noon, Amazon).<br>
+    Codes, caps and weekdays change without notice — always confirm the live terms at checkout. Not affiliated with any bank or retailer. Delivery fees not included.
+  </footer>
+</main>
+
+<!-- ================= BOTTOM NAV ================= -->
+<nav class="tabbar">
+  <div class="inner">
+    <button class="tabbtn on" data-tab="results"><span class="ic">🔎</span>Compare</button>
+    <button class="tabbtn" data-tab="deal"><span class="ic">🛒</span>Best deal</button>
+    <button class="tabbtn" data-tab="offers"><span class="ic">🏷️</span>Offers</button>
+    <button class="tabbtn" data-tab="cards"><span class="ic">💳</span>Cards</button>
+    <button class="tabbtn" data-tab="codes"><span class="ic">🎟️</span>Codes</button>
+  </div>
+</nav>
+
+<!-- ================= ADD ITEM MODAL ================= -->
+<div class="modalback" id="itemModalBack">
+  <div class="modal">
+    <h3 id="itemModalTitle">Add something to buy</h3>
+
+    <div class="frow">
+      <label>What is it?</label>
+      <div class="catpick" id="i_cat">
+        <label><input type="radio" name="icat" value="grocery" checked><span>🥦 Grocery item</span></label>
+        <label><input type="radio" name="icat" value="household"><span>🧺 Household product</span></label>
+        <label><input type="radio" name="icat" value="food"><span>🍽️ Restaurant food</span></label>
+        <label><input type="radio" name="icat" value="other"><span>📦 Something else</span></label>
+      </div>
+    </div>
+
+    <div class="frow">
+      <label id="i_name_lbl">Item name</label>
+      <input id="i_name" placeholder="e.g. Milk, eggs & bread" list="namehints">
+      <datalist id="namehints">
+        <option value="Milk, eggs & bread">
+        <option value="Rice, oil & lentils">
+        <option value="Chicken & meat">
+        <option value="Fruit & vegetables">
+        <option value="Water and soft drinks">
+        <option value="Laundry detergent & tissues">
+        <option value="Cleaning supplies">
+        <option value="Diapers / baby care">
+      </datalist>
+    </div>
+
+    <div class="frow" id="i_rest_row">
+      <label>Restaurant <span style="font-weight:400;color:#98a29c">(which restaurant / dish)</span></label>
+      <input id="i_restaurant" placeholder="e.g. Al Fanar, Karachi Darbar, Pizza Hut">
+    </div>
+
+    <div class="frow">
+      <label id="i_where_lbl">Where does she want it from?</label>
+      <select id="i_where"></select>
+    </div>
+
+    <div class="frow">
+      <div class="two">
+        <div>
+          <label>Expected price (AED)</label>
+          <input id="i_price" type="number" inputmode="decimal" min="0" step="5" placeholder="45">
+        </div>
+        <div>
+          <label>Quantity</label>
+          <input id="i_qty" type="number" inputmode="numeric" min="1" step="1" value="1">
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:11.5px;color:var(--muted);margin:2px 0 12px">
+      An estimate is fine — it’s used to work out which code or card gives the biggest saving on this item.
+    </p>
+
+    <div class="modalactions">
+      <button class="btn-ghost" id="i_cancel">Cancel</button>
+      <button class="btn-primary" id="i_save">Save item</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADD OFFER MODAL ================= -->
+<div class="modalback" id="modalback">
+  <div class="modal">
+    <h3>Add an offer / code</h3>
+    <div class="frow">
+      <label>Store</label>
+      <select id="f_store"></select>
+    </div>
+    <div class="frow">
+      <label>What’s the deal? (short title)</label>
+      <input id="f_title" placeholder="e.g. 25% off with FAB on Saturdays">
+    </div>
+    <div class="frow">
+      <div class="two">
+        <div>
+          <label>Type</label>
+          <select id="f_type">
+            <option value="pct">Percent off</option>
+            <option value="flat">AED off</option>
+            <option value="info">Info only (varies)</option>
+          </select>
+        </div>
+        <div>
+          <label>Value (e.g. 20 or 50)</label>
+          <input id="f_value" type="number" inputmode="decimal" placeholder="20">
+        </div>
+      </div>
+    </div>
+    <div class="frow">
+      <div class="two">
+        <div>
+          <label>Min spend (AED)</label>
+          <input id="f_min" type="number" inputmode="decimal" placeholder="0">
+        </div>
+        <div>
+          <label>Max discount (AED)</label>
+          <input id="f_cap" type="number" inputmode="decimal" placeholder="none">
+        </div>
+      </div>
+    </div>
+    <div class="frow">
+      <label>Card (who must pay)</label>
+      <select id="f_card"></select>
+    </div>
+    <div class="frow">
+      <label>Code (optional)</label>
+      <input id="f_code" placeholder="e.g. AHB100" style="text-transform:uppercase">
+    </div>
+    <div class="frow">
+      <div class="two">
+        <div>
+          <label>Valid from</label>
+          <input id="f_from" type="date">
+        </div>
+        <div>
+          <label>Valid till</label>
+          <input id="f_till" type="date">
+        </div>
+      </div>
+    </div>
+    <div class="frow">
+      <label>Only on these days (leave all unticked = any day)</label>
+      <div class="dayspick" id="f_days">
+        <label><input type="checkbox" value="0">Sun</label>
+        <label><input type="checkbox" value="1">Mon</label>
+        <label><input type="checkbox" value="2">Tue</label>
+        <label><input type="checkbox" value="3">Wed</label>
+        <label><input type="checkbox" value="4">Thu</label>
+        <label><input type="checkbox" value="5">Fri</label>
+        <label><input type="checkbox" value="6">Sat</label>
+      </div>
+    </div>
+    <div class="frow">
+      <label>Notes / terms (optional)</label>
+      <textarea id="f_notes" rows="2" placeholder="Online only, once per month…"></textarea>
+    </div>
+    <div class="modalactions">
+      <button class="btn-ghost" id="f_cancel">Cancel</button>
+      <button class="btn-primary" id="f_save">Save offer</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Copied</div>
+
+<script>
+/* =====================================================================
+   BasketWise — single-file app
+   Pure data + pure calc functions, then rendering. No external assets.
+   ===================================================================== */
+
+/* ---------------- safe storage (works even in sandboxed preview) ---- */
+var MEM = {};
+var store = {
+  get: function(k, d){
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }
+    catch(e){ return (k in MEM) ? MEM[k] : d; }
+  },
+  set: function(k, v){
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ MEM[k] = v; }
+  },
+  del: function(k){ try{ localStorage.removeItem(k); }catch(e){} delete MEM[k]; }
+};
+
+/* ---------------- tiny helpers ---------------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function aed(n){ return 'AED ' + (Math.round(n*100)/100).toLocaleString('en-AE', {maximumFractionDigits:2}); }
+function aedShort(n){
+  var r = Math.round(Number(n) * 100) / 100;
+  return r.toLocaleString('en-AE', { minimumFractionDigits: (r % 1 === 0 ? 0 : 2), maximumFractionDigits: 2 });
+}
+function pad2(n){ return n<10 ? '0'+n : ''+n; }
+function isoDate(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function parseISO(s){ var p = String(s).split('-'); return new Date(+p[0], (+p[1])-1, +p[2]); }
+var DAYNAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var DAYSHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function today(){ return new Date(); }
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+function copyCode(code){
+  code = String(code).replace(/\*/g, ''); /* strip "monthly" markers */
+  var done = function(){ toast('Copied: ' + code); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done).catch(function(){ fallbackCopy(code, done); });
+  } else { fallbackCopy(code, done); }
+}
+function fallbackCopy(code, done){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = code; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) done(); else toast('Long-press the code to copy');
+  } catch(e){ toast('Long-press the code to copy'); }
+}
+
+/* =====================================================================
+   SEED DATA  (seeded 3 Dec 2026 — verify at checkout)
+   ===================================================================== */
+var STORES = [
+  { key:'noonminutes', name:'noon Minutes', short:'noon\nMIN', color:'#F7D117', ink:'#1a1a1a', cat:'Quick groceries' , url:'https://minutes.noon.com/uae-en/', free:'free delivery over AED 30', pkg:'com.noon.buyerapp'},
+  { key:'noongrocery', name:'noon Grocery', short:'noon', color:'#F7D117', ink:'#1a1a1a', cat:'Groceries' , url:'https://www.noon.com/uae-en/grocery/', free:'delivery fee applies, free over ~AED 100', pkg:'com.noon.buyerapp'},
+  { key:'amazonnow',   name:'Amazon Now',   short:'AMZ\nNOW', color:'#232F3E', ink:'#fff', cat:'Quick groceries' , url:'https://www.amazon.ae/now', free:'free over AED 25 (Prime)', pkg:'com.amazon.mShop.android.shopping'},
+  { key:'amazon',      name:'Amazon.ae',    short:'Amazon', color:'#232F3E', ink:'#fff', cat:'Home & household' , url:'https://www.amazon.ae', free:'free over AED 100 (Prime)', pkg:'com.amazon.mShop.android.shopping'},
+  { key:'carrefour',   name:'Carrefour',    short:'CARR\nFOUR', color:'#004E9F', ink:'#fff', cat:'Hypermarket' , url:'https://www.carrefouruae.com', free:'delivery slots from ~AED 20; free over ~AED 100', pkg:'com.aswat.carrefouruae'},
+  { key:'adcoop',      name:'Abu Dhabi Coop', short:'AD\nCOOP', color:'#007749', ink:'#fff', cat:'Cooperative' , url:'https://adcoop.com', free:'delivery varies by branch', pkg:'app.suppy.adcoop.android'},
+  { key:'lulu',        name:'LuLu Hypermarket', short:'LuLu', color:'#E01A2B', ink:'#fff', cat:'Hypermarket' , url:'https://gcc.luluhypermarket.com/en-ae', free:'free over ~AED 100', pkg:'com.akinon.lulushopping'},
+  { key:'talabat',     name:'Talabat', short:'TALA\nBAT', color:'#FF5A00', ink:'#fff', cat:'Food delivery' , url:'https://www.talabat.com/uae', free:'delivery fee AED 5-12', pkg:'com.talabat'},
+  { key:'noonfood',    name:'noon Food', short:'noon\nFOOD', color:'#F7D117', ink:'#1a1a1a', cat:'Food delivery' , url:'https://food.noon.com', free:'delivery fee AED 5-12', pkg:'com.noon.buyerapp'}
+];
+/* Amazon.ae is kept out of fresh-grocery ranking — it serves household/pantry; Amazon Now handles quick groceries */
+/* What happened when each store was actually checked, 3 Dec 2026.
+   Shown next to every store we could not price, so nothing is silently blank. */
+var STORE_STATUS = {
+  noongrocery: 'does not allow price checks — tap to see it',
+  adcoop:      'site did not respond — tap to see it',
+  amazonnow:   'price shows only in its app — tap to see it',
+  talabat:     'site returned an error — tap to see it',
+  noonfood:    'site returned an error — tap to see it',
+  amazon:      'not sold here in this exact pack',
+  noonminutes: 'not sold here in this exact pack',
+  lulu:        'no identical pack on the shelf today',
+  carrefour:   'no identical pack on the shelf today'
+};
+var GROCERY_STORES = ['noonminutes','noongrocery','amazonnow','carrefour','adcoop','lulu'];
+var FOOD_PLATFORMS = ['talabat','noonfood'];
+var HOUSEHOLD_STORES = ['amazon','carrefour','lulu','adcoop','noongrocery'];
+var DIRECT_STORE = { key:'direct', name:'Restaurant direct', short:'DIRECT', color:'#8b5e34', ink:'#fff', url:'' };
+function storeByKey(k){ for (var i=0;i<STORES.length;i++){ if (STORES[i].key===k) return STORES[i]; } return STORES[0]; }
+
+var CARDS = [
+  { id:'fab', bank:'FAB', name:'FAB Cashback Credit', color:'#8A1538', grocery:0.05, groceryCap:150, minMonthly:3000,
+    notes:'5% on supermarket/grocery spend (max AED 150 a month) — but only in months where total card spend is AED 3,000+.' ,
+    extras:'AED 40 off Carrefour online (min AED 250, once a month) · 40% off Talabat up to AED 40, 4 orders a month · free lounge access' , url:'https://www.bankfab.com/en-ae/personal/offers'},
+  { id:'adcb_lulu', bank:'ADCB', name:'ADCB LuLu Platinum Credit', color:'#0C2340', grocery:0.08, groceryCap:0, minMonthly:0, luluOnly:true, altRate:0.0125,
+    notes:'8% back as LuLu Points on anything bought at LuLu (no minimum spend; 5,000 points = AED 50, redeemed at the till). 1.25 points elsewhere.' ,
+    extras:'20% off one Talabat grocery/food order a month with code MASTERCARD · B1G1 Reel Cinema tickets' , url:'https://www.adcb.com/en/personal/cards/credit-cards/adcb-lulu-credit-card'},
+  { id:'adib', bank:'ADIB', name:'ADIB Cashback Visa', color:'#00594C', grocery:0.04, groceryCap:300, minMonthly:0,
+    notes:'4% on groceries and supermarkets (max AED 300 a month), no minimum spend. Nothing on other spends.' ,
+    extras:'Also 4% on fuel, dining, school fees and utilities · no annual-fee surprises' , url:'https://www.adib.com/en/pages/new-cashback-gold-card.aspx'},
+  { id:'hilal', bank:'Al Hilal', name:'Al Hilal Cashback card', color:'#005A8C', grocery:0.05, groceryCap:250, minMonthly:8000,
+    notes:'5% on the 2 categories you chose (groceries is one), but only in months with more than AED 8,000 total card spend. Max AED 250 per category, AED 500 a month. If hers is the Al Hilal DEBIT card, earnings differ — check the app.' ,
+    extras:'AED 100 off Carrefour online with code AHB100 (min AED 350, twice monthly)' , url:'https://www.alhilalbank.ae/en/personal/cards/credit-cards/cashback-credit-card'},
+  { id:'dib', bank:'DIB', name:'DIB Visa (extra — not in wallet)', color:'#1B5E20', grocery:0, groceryCap:0, minMonthly:0,
+    notes:'Not hers yet, but the strongest day-of-week card in the UAE: 25% off noon Minutes every Thursday, 20% off noon every Wednesday, 15% off LuLu online on Saturdays.' ,
+    extras:'' , url:'https://www.dib.ae/offers/offer-detail/dib-x-noon'},
+  { id:'enbd', bank:'ENBD', name:'noon One Visa (extra — not in wallet)', color:'#003A70', grocery:0, groceryCap:0, minMonthly:0,
+    notes:'Up to 20% back as noon credits across all noon platforms (up to AED 2,000 a month). The best on-noon card if noon is her main store.' ,
+    extras:'' }
+];
+function cardById(id){ for (var i=0;i<CARDS.length;i++){ if (CARDS[i].id===id) return CARDS[i]; } return null; }
+
+/* pct = fraction; flat = AED off; cap = AED; min = AED; days = array of 0..6; variable = item-level / varies (excluded from maths) */
+var OFFERS = [
+  /* ---------- noon ---------- */
+  { id:'dib-min-thu', store:'noonminutes', card:'dib', title:'25% off noon Minutes every Thursday', pct:0.25, days:[4],
+    till:'2026-12-31', cat:'Groceries', src:'dib.ae/offers',
+    notes:'Instant discount at checkout when paying with a DIB Visa card. Every Thursday. Cap per DIB terms.' , url:'https://www.emiratesnbd.com/en/',
+    link:'https://www.dib.ae/offers/offer-detail/dib-x-noon'},
+  { id:'fab-min-10', store:'noonminutes', card:'fab', title:'10% off up to AED 50 with FAB Mastercard', pct:0.10, cap:50, code:'FAB10',
+    till:'2026-12-31', cat:'Groceries', src:'FAB offers page / paisabazaar',
+    notes:'Once per month on groceries, home essentials and beauty. Works on noon Minutes & noon grocery carts — confirm code in the FAB app.' ,
+    link:'https://www.bankfab.com/en-ae/personal/offers'},
+  { id:'dib-noon-wed', store:'noongrocery', card:'dib', title:'20% off noon every Wednesday', pct:0.20, days:[3],
+    till:'2026-12-31', cat:'Groceries', src:'dib.ae/offers',
+    notes:'With a DIB Visa covered card on noon.com. Cap per DIB terms.' ,
+    link:'https://www.dib.ae/offers/offer-detail/dib-x-noon'},
+  { id:'fab-noon-10', store:'noongrocery', card:'fab', title:'10% off up to AED 50 with FAB Mastercard', pct:0.10, cap:50, code:'FAB10',
+    till:'2026-12-31', cat:'Groceries', src:'FAB offers page',
+    notes:'Once per month, groceries + home essentials. Excludes gift cards & Global Store.' ,
+    link:'https://www.bankfab.com/en-ae/personal/offers'},
+  { id:'enbd-noon-20', store:'noongrocery', card:'enbd', title:'Up to 20% back as noon credits (noon One card)', pct:0.20,
+    till:'2026-12-31', cat:'Groceries', src:'paisabazaar.ae',
+    notes:'Emirates NBD noon One Visa — up to 20% back in noon credits across noon platforms, up to AED 2,000/month. Varies by category; check the noon app.' ,
+    link:'https://www.emiratesnbd.com/en/'},
+
+  /* ---------- Amazon ---------- */
+  { id:'hilal-amazon-20', store:'amazon', card:'hilal', title:'20% off for Al Hilal Mastercard credit cards', pct:0.20, cap:50,
+    code:'Check bank', till:'2026-12-31', cat:'Household', src:'Al Hilal offer listing',
+    notes:'Listed at 20% till 31 Dec 2026; no cap is published, so the app assumes AED 50 (in line with FAB’s Amazon offer) — treat it as an upper bound. Excludes Amazon Now, Fresh, Global Store, gift cards, wireless, digital goods. Confirm the current code on the Al Hilal offers page before checkout.' ,
+    link:'https://www.alhilalbank.ae/en/personal/offers'},
+  { id:'adib-amazon-20', store:'amazon', card:'adib', title:'20% off Amazon with ADIB cards', pct:0.20, min:100,
+    code:'ADIB20', till:'2026-11-30', cat:'Household', src:'grabonuae.ae',
+    notes:'Expired 30 Nov 2026 — ADIB issues a fresh Amazon code most months. Check the ADIB app for December’s code.' ,
+    link:'https://www.adib.com/en/pages/offers.aspx'},
+  { id:'amazonnow-info', store:'amazonnow', card:'any', title:'Bank codes usually do NOT work on Amazon Now', variable:true,
+    till:'2026-12-31', cat:'Groceries', src:'DubaiPoints',
+    notes:'Amazon Now is normally excluded from Amazon.ae bank promos. Best play: pay with ADIB (4%) or FAB (5%) for supermarket-coded items, and grab the in-app flash deals. Amazon Prime members also get 5% back on eligible items up to AED 50 with a Mastercard.' ,
+    link:'https://www.amazon.ae/now'},
+
+  /* ---------- Carrefour ---------- */
+  { id:'carrefour-first', store:'carrefour', card:'any', title:'First order: 40% off up to AED 35', pct:0.40, cap:35, min:75, once:true,
+    till:'2026-12-31', cat:'Groceries', src:'Carrefour new-customer coupon',
+    notes:'New customers only, app-only, usually applied automatically on the first basket. One-time use — it is not a repeat saving.' ,
+    link:'https://www.carrefouruae.com'},
+  { id:'adcb-carrefour-codes', store:'carrefour', card:'adcb_lulu', title:'ADCB targeted ~20% checkout codes', variable:true,
+    till:'2026-12-31', cat:'Groceries', src:'grabonuae.ae',
+    notes:'ADCB issues rotating checkout codes to cardholders (~20%) in the ADCB app; codes verify the card at payment. Also: convert ADCB Touchpoints to Carrefour vouchers.' ,
+    link:'https://www.adcb.com/en/personal/offers'},
+
+  /* ---------- Abu Dhabi Coop ---------- */
+  { id:'adcoop-eid', store:'adcoop', card:'any', title:'Eid Al Etihad catalog — up to 50% off 200+ items', pct:0.50,
+    from:'2026-11-30', till:'2026-12-09', cat:'Groceries', variable:true, big:true, src:'ilofo.com / oferlo.ae',
+    notes:'Weekly catalog across 12 branches, 30 Nov – 9 Dec 2026. Item-level discounts (fruit, veg, fish, butchery) — flip the catalog pages in the store app.' ,
+    link:'https://adcoop.com'},
+  { id:'adcoop-bank', store:'adcoop', card:'any', title:'Periodic 15–20% bank-card promos', variable:true,
+    till:'2026-12-31', cat:'Groceries', src:'bank offer pages',
+    notes:'Coop runs cardholder weekends with FAB/ADCB/ADIB. Check the bank app offers tab the morning you shop.' ,
+    link:'https://adcoop.com'},
+
+  /* ---------- LuLu ---------- */
+  { id:'adcb-lulu-touch', store:'lulu', card:'adcb_lulu', title:'8% back in LuLu Points on every LuLu purchase', pct:0.08, variable:true,
+    till:'2027-12-31', cat:'Groceries', src:'adcb.com',
+    notes:'Card benefit, not a code: 8 LuLu Points per AED 1 (worth 8%), redeem from 5,000 points = AED 50 right at the till. No minimum spend.' ,
+    link:'https://www.adcb.com/en/personal/cards/credit-cards/adcb-lulu-credit-card'},
+
+  /* ---------- Food ---------- */
+  { id:'talabat-fab', store:'talabat', card:'fab', title:'40% off up to AED 40 on Talabat', pct:0.40, cap:40, min:100,
+    till:'2026-12-31', cat:'Food', src:'FAB benefits',
+    notes:'Up to 4 orders per month, min AED 100 per order. Applies to food and grocery orders.' ,
+    link:'https://www.talabat.com/uae'},
+  { id:'talabat-mc', store:'talabat', card:'any', title:'20% off up to AED 14 with any Mastercard', pct:0.20, cap:14,
+    code:'MASTERCARD', till:'2026-12-31', cat:'Food', src:'Mastercard UAE',
+    notes:'Twice a month on Talabat with an eligible Mastercard (ADCB, FAB, ENBD…). Enter MASTERCARD in the promo field.' ,
+    link:'https://www.talabat.com/uae'},
+  { id:'dib-noonfood-fri', store:'noonfood', card:'dib', title:'25% off noon Food every Friday', pct:0.25, days:[5],
+    till:'2026-12-31', cat:'Food', src:'dib.ae/offers',
+    notes:'DIB Visa covered cards on noon Food, Fridays. Cap per DIB terms.' ,
+    link:'https://food.noon.com'},
+  { id:'adcb-lulu-talabat', store:'talabat', card:'adcb_lulu', title:'20% off one Talabat grocery/food order a month', pct:0.20, cap:50,
+    code:'MASTERCARD', till:'2026-12-31', cat:'Food', src:'ADCB LuLu card benefits',
+    notes:'Once a month, enter MASTERCARD at Talabat checkout paying with the ADCB LuLu Mastercard. The Talabat cap varies by campaign (often AED 14–50) — the app assumes AED 50 as an upper bound.' }
+];
+
+var DEFAULT_WALLET = { fab:true, adcb_lulu:true, adib:true, hilal:true, dib:false, enbd:false };
+
+
+/* =====================================================================
+   PRICE + OFFER ENGINE
+   For a product it answers: at which store is it truly cheapest,
+   after card cashback AND the best voucher code?
+   ===================================================================== */
+function storesForProduct(p){
+  var keys = Object.keys(p.prices || {});
+  if (p.cat === 'food') return FOOD_PLATFORMS.filter(function(k){ return keys.indexOf(k) !== -1; });
+  return GROCERY_STORES.concat(['amazon']).filter(function(k){ return keys.indexOf(k) !== -1; });
+}
+
+/* best single saving available at one store for one amount */
+function bestOfferAt(storeKey, amount){
+  var d = today();
+  var held = {};
+  walletCards().forEach(function(c){ held[c.id] = c; });
+  var best = null;
+
+  allOffers().forEach(function(o){
+    if (o.store !== storeKey) return;
+    if (o.variable || o.once) return;
+    if (offerStatus(o, d) !== 'active') return;
+    if (!runsToday(o, d)) return;
+    if (o.min && amount < o.min) return;
+    if (o.card !== 'any' && !held[o.card]) return;
+    var s = offerSaving(o, amount);
+    if (s > 0 && (!best || s > best.save)){
+      best = { kind:'offer', title:o.title, save:s, code:o.code || '', offer:o, cardId:o.card };
+    }
+  });
+
+  /* compare against plain card cashback */
+  Object.keys(held).forEach(function(cid){
+    var c = held[cid];
+    var cb = cashbackFor(c, storeKey, amount, state.spend[cid] || 0);
+    if (cb > 0 && (!best || cb > best.save)){
+      best = { kind:'cashback', title:c.name + ' cashback', save:cb, code:'', offer:null, cardId:cid };
+    }
+  });
+  return best;
+}
+
+/* full price comparison for one product */
+function priceCompare(p){
+  /* always show EVERY store that sells this kind of thing, so she can see
+     the whole market at a glance — a store we have no captured price for
+     still appears, clearly marked, rather than silently vanishing */
+  var pool = (p.cat === 'food') ? FOOD_PLATFORMS : GROCERY_STORES.concat(['amazon']);
+  var priced = Object.keys(p.prices || {});
+  var keys = pool.filter(function(k){ return priced.indexOf(k) !== -1; });
+  var missing = pool.filter(function(k){ return priced.indexOf(k) === -1; });
+
+  /* A price with no product page is not usable: tapping it would dump her
+     in a search box. Such a store is moved to the "no exact pack" list instead. */
+  var unlinkable = keys.filter(function(k){ return !(p.links && p.links[k]); });
+  keys = keys.filter(function(k){ return !!(p.links && p.links[k]); });
+  missing = missing.concat(unlinkable);
+
+  var rows = keys.map(function(k){
+    var list = p.prices[k];
+    var offer = bestOfferAt(k, list);
+    var save = offer ? Math.min(offer.save, list) : 0;
+    var st = storeByKey(k);
+    return {
+      store: st,
+      list: list,
+      offer: offer,
+      save: save,
+      pay: Math.max(list - save, 0),
+      url: (p.links && p.links[k]) ? p.links[k] : searchLink(k, p.name),
+      ref: (p.refs && p.refs[k]) ? p.refs[k] : '',
+      exact: !!(p.links && p.links[k]),
+      verified: !!p.verified
+    };
+  }).sort(function(a, b){ return a.pay - b.pay; });
+
+  /* stores we could not price today — still listed, clearly marked */
+  var noPrice = missing.map(function(k){
+    var st = storeByKey(k);
+    return {
+      store: st, list: null, offer: null, save: 0, pay: null,
+      url: (p.links && p.links[k]) ? p.links[k] : searchLink(k, p.name),
+      ref: '', exact: !!(p.links && p.links[k]),
+      verified: false, noPrice: true,
+      why: STORE_STATUS[k] || 'not checked today'
+    };
+  });
+
+  if (!rows.length){
+    return { product: p, rows: [], noPrice: noPrice, cheapest: null, spread: 0, unverified: true };
+  }
+  var cheapest = rows[0] || null;
+  var dearest = rows[rows.length - 1] || null;
+  return {
+    product: p,
+    rows: rows,
+    noPrice: noPrice,
+    cheapest: cheapest,
+    spread: (dearest && cheapest) ? (dearest.pay - cheapest.pay) : 0
+  };
+}
+
+/* total saving if she buys everything at one single store */
+function oneTripTotal(products){
+  if (!products.length) return null;
+  var candidates = {};
+  products.forEach(function(p){
+    storesForProduct(p).forEach(function(k){
+      if (!candidates[k]) candidates[k] = { store: storeByKey(k), items: [], sum: 0, save: 0 };
+      var list = p.prices[k];
+      var offer = bestOfferAt(k, list);
+      var save = offer ? Math.min(offer.save, list) : 0;
+      candidates[k].items.push(p);
+      candidates[k].sum += list;
+      candidates[k].save += save;
+    });
+  });
+  var complete = Object.keys(candidates).filter(function(k){
+    return candidates[k].items.length === products.length;
+  });
+  if (!complete.length) return null;
+  complete.sort(function(a, b){ return (candidates[a].sum - candidates[a].save) - (candidates[b].sum - candidates[b].save); });
+  var bestKey = complete[0];
+  var also = complete.slice(1, 3).map(function(k){
+    return { store: candidates[k].store, pay: candidates[k].sum - candidates[k].save };
+  });
+  var c = candidates[bestKey];
+  return { store: c.store, pay: c.sum - c.save, list: c.sum, save: c.save, also: also };
+}
+
+/* does any voucher code need a minimum spend she has not reached? */
+function voucherHint(p){
+  var d = today();
+  var out = [];
+  allOffers().forEach(function(o){
+    if (o.variable || o.once || !o.min || !o.code || o.code.indexOf('Check') !== -1) return;
+    if (offerStatus(o, d) !== 'active') return;
+    if (storesForProduct(p).indexOf(o.store) === -1) return;
+    if (p.prices[o.store] >= o.min) return;
+    out.push({ code:o.code, store:storeByKey(o.store).name, min:o.min, gap:o.min - p.prices[o.store] });
+  });
+  return out.sort(function(a, b){ return a.gap - b.gap; })[0] || null;
+}
+
+/* =====================================================================
+   LINKS — every offer opens the real service
+   ===================================================================== */
+function linkAttrs(url){
+  if (!url) return '';
+  return ' target="_blank" rel="noopener noreferrer"';
+}
+/* On a phone, try the installed app first, then fall back to the website.
+   Android: intent:// with S.browser_fallback_url  (documented safe pattern)
+   iPhone : opening the normal https link lets iOS hand off to the app        */
+function appLink(url, pkg){
+  if (!url) return url;
+  var isAndroid = /android/i.test(navigator.userAgent || '');
+  if (!isAndroid || !pkg) return url;
+  var m = url.match(/^https?:\/\/([^\/]+)(\/.*)?$/);
+  if (!m) return url;
+  var host = m[1];
+  var path = m[2] || '/';
+  return 'intent://' + host + path + '#Intent;scheme=https;package=' + pkg +
+         ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+}
+/* ---------------- LIVE PRICES --------------------------------
+   A scheduled job re-reads each product page every 10 minutes and
+   writes live/prices.json next to this app. We read that file on load:
+   it is served with CORS *, so the browser is allowed to read it.
+   If it is missing or old, every figure falls back to the built-in
+   list and the age badge tells the truth.                              */
+var LIVE = { updated: null, prices: {} };
+
+function loadLivePrices(){
+  var url = 'live/prices.json';
+  return fetch(url, { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('no feed'); return r.json(); })
+    .then(function(j){
+      if (!j || !j.prices) throw new Error('bad feed');
+      LIVE = j;
+      applyLivePrices();
+      return true;
+    })
+    .catch(function(){ return false; });   /* silent: built-in prices still work */
+}
+
+/* overwrite catalogue prices with the live ones, where we have them */
+function applyLivePrices(){
+  var changed = false;
+  CATALOG.forEach(function(p){
+    Object.keys(LIVE.prices).forEach(function(k){
+      var bar = k.split('|');
+      if (bar[0] !== p.id) return;
+      if (!p.prices || !(bar[1] in p.prices)) return;   /* only stores we already rank */
+      var v = LIVE.prices[k];
+      if (!v || typeof v.price !== 'number') return;
+      p.prices = p.prices || {};
+      if (p.prices[v.store] !== v.price){ p.prices[v.store] = v.price; changed = true; }
+      p.links = p.links || {}; p.refs = p.refs || {};
+      p.links[v.store] = v.url;
+      p.refs[v.store]  = v.name || p.refs[v.store] || p.name;
+      if (!p.freshAt || p.freshAt < LIVE.updated) p.freshAt = LIVE.updated;
+    });
+  });
+  if (changed && typeof window.__reRender === 'function') window.__reRender();
+  return changed;
+}
+
+/* how fresh is the newest live reading? */
+function liveStatus(){
+  if (!LIVE || !LIVE.updated) return null;
+  var mins = Math.floor((Date.now() - new Date(LIVE.updated).getTime()) / 60000);
+  return { mins: mins, updated: LIVE.updated,
+           text: mins < 1 ? 'just now' : (mins < 60 ? mins + ' min ago' : Math.floor(mins/60) + ' h ago') };
+}
+
+/* how old is a captured price?  She should never have to wonder. */
+function priceAge(stamp){
+  if (!stamp) return '';
+  var then = new Date(String(stamp).slice(0,10) + 'T08:00:00');
+  if (isNaN(then.getTime())) return '';
+  var mins = Math.floor((Date.now() - then.getTime()) / 60000);
+  if (mins < 1)    return 'just now';
+  if (mins < 60)   return mins + ' min old';
+  var hrs = Math.floor(mins / 60);
+  if (hrs < 24)    return hrs + ' hr old';
+  var days = Math.floor(hrs / 24);
+  if (days === 1)  return '1 day old';
+  if (days < 30)   return days + ' days old';
+  return Math.floor(days / 30) + ' month(s) old';
+}
+function freshestStamp(p){
+  if (p && p.freshAt) return p.freshAt;
+  if (p && p.verified) return p.verified;
+  return null;
+}
+function ageColour(stamp){
+  var then = new Date(String(stamp || '').slice(0,10) + 'T08:00:00');
+  if (isNaN(then.getTime())) return '#8a958e';
+  var days = (Date.now() - then.getTime()) / 86400000;
+  if (days < 1) return '#1e7d5c';
+  if (days < 3) return '#a4700f';
+  return '#c0392b';
+}
+function storeLink(key){ var s = storeByKey(key); return (s && s.url) || ''; }
+function cardLink(id){ var c = cardById(id); return (c && c.url) || ''; }
+
+/* any restaurant name -> the delivery apps + a web search for its menu */
+function restaurantLinks(name){
+  var clean = (name || '').trim();
+  var generic = !clean || /^any restaurant$/i.test(clean);
+  var q = generic ? '' : encodeURIComponent(clean);
+  if (generic){
+    return [
+      { label:'Open Talabat',   url:'https://www.talabat.com/uae' },
+      { label:'Open noon Food', url:'https://food.noon.com' },
+      { label:'Find a restaurant', url:'https://www.google.com/search?q=best+restaurants+delivery+Abu+Dhabi' }
+    ];
+  }
+  return [
+    { label:'Talabat',    url:'https://www.talabat.com/uae' + '?q=' + q },
+    { label:'noon Food',  url:'https://food.noon.com' + '/search?q=' + q },
+    { label:'Menu & number', url:'https://www.google.com/search?q=' + q + '+Abu+Dhabi+menu+phone' }
+  ];
+}
+/* Store search URLs — each pattern verified against the live site (Dec 2026).
+   These land on that store's own results page for the exact product text. */
+function searchLink(key, query){
+  var q = encodeURIComponent(String(query || '').trim());
+  if (key === 'amazon')      return 'https://www.amazon.ae/s?k=' + q;
+  if (key === 'amazonnow')   return 'https://www.amazon.ae/now/search?q=' + q;
+  if (key === 'carrefour')   return 'https://www.carrefouruae.com/mafuae/en/search?keyword=' + q;
+  if (key === 'lulu')        return 'https://gcc.luluhypermarket.com/en-ae/list/?search_text=' + q;
+  if (key === 'adcoop')      return 'https://adcoop.com/search?q=' + q;
+  if (key === 'noongrocery') return 'https://www.noon.com/uae-en/search/?q=' + q;
+  if (key === 'noonminutes') return 'https://minutes.noon.com/uae-en/search?q=' + q;
+  if (key === 'talabat')     return 'https://www.talabat.com/uae';
+  if (key === 'noonfood')    return 'https://food.noon.com';
+  return storeLink(key);
+}
+
+
+
+/* =====================================================================
+   PRODUCT CATALOGUE — PRICES READ FROM THE LIVE STORE WEBSITES
+   Every figure below was read off carrefouruae.com / gcc.luluhypermarket.com
+   on 3 December 2026. verified:true = read from a real product listing.
+   Stores with no verified price are simply NOT listed for that product
+   (better a gap than a made-up number).
+   ===================================================================== */
+var CATALOG = [
+  {"id": "egg_tamam", "name": "Al Tamam Medium White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 14.9, "prices": {"lulu": 14.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"}, "refs": {"lulu": "Al Tamam White Eggs Medium 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "egg_fadeel", "name": "Al Fadeel Medium White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 17.95, "prices": {"lulu": 17.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-fadeel-white-eggs-medium-30-pcs/p/1930245/"}, "refs": {"lulu": "Al-Fadeel White Eggs Medium 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "egg_balad", "name": "Al Balad Indian White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 17.5, "prices": {"lulu": 17.5}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-balad-indian-fresh-white-eggs-30-pcs/p/1949024/"}, "refs": {"lulu": "Al Balad Indian Fresh White Eggs 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "egg_biofarm", "name": "Bio Farm Large White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 21.49, "prices": {"carrefour": 21.49}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-eggs/pl-bio-farm-ksa-large-eggsx30/p/2327678"}, "refs": {"carrefour": "Bio Farm Large White Eggs Tray 30 Pieces"}, "verified": "2026-12-03"},
+  {"id": "egg_saha_m", "name": "Saha Medium White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 22.29, "prices": {"carrefour": 22.29, "lulu": 21.95}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-eggs/saha-eggs-white-medium-x30/p/253894", "lulu": "https://gcc.luluhypermarket.com/en-ae/saha-eggs-medium-30-pcs/p/48882/"}, "refs": {"carrefour": "Saha Medium White/Brown Eggs 30 PCS", "lulu": "Saha White/Brown Eggs Medium 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "egg_saha_l", "name": "Saha Large White Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 22.99, "prices": {"carrefour": 22.99, "lulu": 23.2}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-eggs/saha-eggs-white-large-x30/p/253895", "lulu": "https://gcc.luluhypermarket.com/en-ae/saha-white-eggs-large-30-pcs/p/78573/"}, "refs": {"carrefour": "Saha Large White Eggs 30 PCS", "lulu": "Saha White Eggs Large 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "egg_alain", "name": "Al Ain Farms Medium Eggs 30 pcs", "cat": "grocery", "icon": "🥚", "base": 23.2, "prices": {"lulu": 23.2, "noonminutes": 23.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-ain-farms-white-eggs-medium-30-pcs/p/99483/", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z78626810767DCA2C51E0Z-1/"}, "refs": {"lulu": "Al Ain Farms White Eggs Medium 30 pcs", "noonminutes": "Al Ain Farms White Eggs Medium 30"}, "verified": "2026-12-03"},
+  {"id": "egg_lulu_l", "name": "LuLu White Eggs Large 30 pcs", "cat": "grocery", "icon": "🥚", "base": 24.5, "prices": {"lulu": 24.5}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/lulu-white-eggs-large-30-pcs/p/625366/"}, "refs": {"lulu": "LuLu White Eggs Large 30 pcs"}, "verified": "2026-12-03"},
+  {"id": "milk_almarai", "name": "Almarai Fresh Milk 1 L", "cat": "grocery", "icon": "🥛", "base": 7.29, "prices": {"carrefour": 7.29, "lulu": 7.5}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/full-fat-milk/al-marai-milk-ff-1l/p/11532", "lulu": "https://gcc.luluhypermarket.com/en-ae/almarai-fresh-milk-full-fat-1-litre/p/7549/"}, "refs": {"carrefour": "Almarai Full Fat Fresh Milk 1L", "lulu": "Almarai Fresh Milk Full Fat 1 Litre"}, "verified": "2026-12-03"},
+  {"id": "milk_alain", "name": "Al Ain Farms Fresh Milk 1 L", "cat": "grocery", "icon": "🥛", "base": 6.69, "prices": {"carrefour": 6.69, "noonminutes": 7.1}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/full-fat-milk/al-ain-milk-full-cream-1l/p/391446", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z50D695148125873D5D7DZ-1/"}, "refs": {"carrefour": "Al Ain Farms Full Cream Fresh Milk 1L", "noonminutes": "Al Ain Farms Full Cream 1L"}, "verified": "2026-12-03"},
+  {"id": "milk_rawabi", "name": "Al Rawabi Fresh Milk 1 L", "cat": "grocery", "icon": "🥛", "base": 6.99, "prices": {"carrefour": 6.99}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/full-fat-milk/al-rawabi-milk-ff-1l/p/11509"}, "refs": {"carrefour": "Al Rawabi Full Fat Milk 1L"}, "verified": "2026-12-03"},
+  {"id": "milk_crf", "name": "Carrefour Fresh Milk 1 L", "cat": "grocery", "icon": "🥛", "base": 5.79, "prices": {"carrefour": 5.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/full-fat-milk/mfood-fresh-milk-ff-1l/p/1902800"}, "refs": {"carrefour": "Carrefour Full Fat Fresh Milk 1L"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_hayatna", "name": "Hayatna Long Life Milk 1 L", "cat": "grocery", "icon": "🧃", "base": 4.75, "prices": {"lulu": 4.75}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"}, "refs": {"lulu": "Hayatna Full Cream Long Life Milk 1 Litre"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_crf", "name": "Carrefour Long Life UHT Milk 1 L", "cat": "grocery", "icon": "🧃", "base": 4.89, "prices": {"carrefour": 4.89}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-full-fat/crf-uht-milk-full-f-1l/p/2190706"}, "refs": {"carrefour": "Carrefour Long Life UHT Full Fat Milk 1L"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_alain", "name": "Al Ain Long Life Milk 1 L", "cat": "grocery", "icon": "🧃", "base": 4.99, "prices": {"carrefour": 4.99, "amazon": 13.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-full-fat/al-ain-uht-milk-full-fat-1l/p/184633", "amazon": "https://www.amazon.ae/Al-Ain-Farms-Full-Cream/dp/B07NF5KL6X"}, "refs": {"carrefour": "Al Ain Long Life Full Cream Milk 1L", "amazon": "Al Ain UHT 1L x 4 (4-pack, not single)"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_nadec", "name": "Nadec Long Life Milk 1 L", "cat": "grocery", "icon": "🧃", "base": 4.89, "prices": {"carrefour": 4.89}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-low-fat/nadec-uht-milk-lf-1l/p/691779"}, "refs": {"carrefour": "Nadec Low Fat Long Life Milk 1l"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_alm4", "name": "Almarai Long Life Milk 4 x 1 L", "cat": "grocery", "icon": "🧃", "base": 16.5, "prices": {"lulu": 16.5}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"}, "refs": {"lulu": "Almarai Full Fat Long Life Milk 4 x 1 Litre"}, "verified": "2026-12-03"},
+  {"id": "ulmilk_crf4", "name": "Carrefour Long Life Milk 4 x 1 L", "cat": "grocery", "icon": "🧃", "base": 15.79, "prices": {"carrefour": 15.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-full-fat/crf-uht-milk-full-f-1lx4/p/2190708"}, "refs": {"carrefour": "Carrefour UHT Full Fat Milk 1L Pack of 4"}, "verified": "2026-12-03"},
+  {"id": "rice_mahin", "name": "Mahin Basmati Rice 5 kg", "cat": "grocery", "icon": "🍚", "base": 24.95, "prices": {"lulu": 24.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"}, "refs": {"lulu": "Mahin Basmati Rice Value Pack 5 kg"}, "verified": "2026-12-03"},
+  {"id": "rice_crf5", "name": "Carrefour Premium Basmati Rice 5 kg", "cat": "grocery", "icon": "🍚", "base": 25.99, "prices": {"carrefour": 25.99}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/indian-basmati-rice/crf-premium-long-gr-bsmt-rice-5kg/p/1520538"}, "refs": {"carrefour": "Carrefour Premium Long Grain Rice 5Kg"}, "verified": "2026-12-03"},
+  {"id": "rice_daawat5", "name": "Daawat Devaaya Basmati Rice 5 kg", "cat": "grocery", "icon": "🍚", "base": 29.95, "prices": {"lulu": 29.95, "noonminutes": 28.7}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"}, "refs": {"lulu": "Daawat Devaaya Basmati Rice Value Pack 5 kg", "noonminutes": "Daawat Devaaya Basmati 5Kg"}, "verified": "2026-12-03"},
+  {"id": "rice_tilda5", "name": "Tilda Pure Basmati Rice 5 kg", "cat": "grocery", "icon": "🍚", "base": 34.99, "prices": {"carrefour": 34.99, "amazon": 48.95}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/indian-basmati-rice/tilda-basmati-rice-4-1kg-free/p/1261979", "amazon": "https://www.amazon.ae/Tilda-Pure-Original-Basmati-Rice/dp/B0049U15C4"}, "refs": {"carrefour": "Tilda Pure Original Basmati Rice 5kg", "amazon": "Tilda Pure Original Basmati 5kg"}, "verified": "2026-12-03"},
+  {"id": "rice_india1", "name": "India Gate Super Basmati Rice 1 kg", "cat": "grocery", "icon": "🍚", "base": 11.79, "prices": {"carrefour": 11.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/indian-basmati-rice/india-gate-super-basmati-rice-1kg/p/1103005"}, "refs": {"carrefour": "India Gate Super Basmati Rice 1kg"}, "verified": "2026-12-03"},
+  {"id": "rice_daawat1", "name": "Daawat Extra Long Basmati Rice 1 kg", "cat": "grocery", "icon": "🍚", "base": 14.79, "prices": {"carrefour": 14.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/indian-basmati-rice/daawat-e-l-grain-basmati-rice-1kg/p/975935"}, "refs": {"carrefour": "Daawat Extra Long Grain Basmati Rice 1kg"}, "verified": "2026-12-03"},
+  {"id": "oil_lulu5", "name": "LuLu Sunflower Oil 5 L", "cat": "grocery", "icon": "🫒", "base": 58.9, "prices": {"lulu": 58.9, "noonminutes": 49.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/", "noonminutes": "https://www.noon.com/uae-en/N12280249A/p/"}, "refs": {"lulu": "LuLu Sunflower Oil 5 Litres", "noonminutes": "Noor Sunflower Oil 5L"}, "verified": "2026-12-03"},
+  {"id": "oil_crf5", "name": "Carrefour Sunflower Oil 5 L", "cat": "grocery", "icon": "🫒", "base": 65.79, "prices": {"carrefour": 65.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/sunflower-oil/crf-sunflower-oil-5l/p/1331165"}, "refs": {"carrefour": "Carrefour Sunflower Oil 5L"}, "verified": "2026-12-03"},
+  {"id": "oil_crf15", "name": "Carrefour Sunflower Oil 1.5 L", "cat": "grocery", "icon": "🫒", "base": 21.29, "prices": {"carrefour": 21.29}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/sunflower-oil/crf-sunflower-oil-1-5l/p/1848018"}, "refs": {"carrefour": "Carrefour Double Refined Sunflower Oil 1.5L"}, "verified": "2026-12-03"},
+  {"id": "oil_rahaf15", "name": "Rahaf Sunflower Oil 1.5 L", "cat": "grocery", "icon": "🫒", "base": 13.9, "prices": {"lulu": 13.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"}, "refs": {"lulu": "Rahaf Sunflower Oil 1.5 Litres"}, "verified": "2026-12-03"},
+  {"id": "oil_sunking15", "name": "Sun King Sunflower Oil 1.5 L", "cat": "grocery", "icon": "🫒", "base": 13.9, "prices": {"lulu": 13.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"}, "refs": {"lulu": "Sun King Sunflower Oil 1.5 Litres"}, "verified": "2026-12-03"},
+  {"id": "oil_lulu4", "name": "LuLu Sunflower Oil 4 L", "cat": "grocery", "icon": "🫒", "base": 39.9, "prices": {"lulu": 39.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"}, "refs": {"lulu": "Lulu Sunflower Oil 4 Litres"}, "verified": "2026-12-03"},
+  {"id": "oil_master4", "name": "Master Cooking Oil 4 L", "cat": "grocery", "icon": "🫒", "base": 37.29, "prices": {"carrefour": 37.29}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/frying-oil/lp-master-cooking-oil-4l/p/1912931"}, "refs": {"carrefour": "Master Cooking Oil 4L"}, "verified": "2026-12-03"},
+  {"id": "bread_crf", "name": "Carrefour White Bread 600 g", "cat": "grocery", "icon": "🍞", "base": 3.29, "prices": {"carrefour": 3.29}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-sliced-bread/crf-white-bread-600g/p/1449504"}, "refs": {"carrefour": "Carrefour White Bread 600g"}, "verified": "2026-12-03"},
+  {"id": "bread_lusine", "name": "L'usine Sliced White Bread 600 g", "cat": "grocery", "icon": "🍞", "base": 4.99, "prices": {"carrefour": 4.99}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-sliced-bread/lusine-sliced-white-bread-600g/p/1355465"}, "refs": {"carrefour": "L'usine Sliced White Bread, 600g"}, "verified": "2026-12-03"},
+  {"id": "chick_asaffa", "name": "A'Saffa Chicken Breast 500 g", "cat": "grocery", "icon": "🍗", "base": 23.95, "prices": {"lulu": 23.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/asaffa-fresh-chicken-breast-bonelessskinless-500-g/p/328355/"}, "refs": {"lulu": "A'Saffa Fresh Chicken Breast Boneless/Skinless 500 g"}, "verified": "2026-12-03"},
+  {"id": "chick_alyoum", "name": "Alyoum Chicken Breast 500 g", "cat": "grocery", "icon": "🍗", "base": 25.95, "prices": {"lulu": 25.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/alyoum-fresh-chicken-breast-fillet-500-g/p/2108937/?convtobuom=1"}, "refs": {"lulu": "Alyoum Fresh Chicken Breast Fillet 500 g"}, "verified": "2026-12-03"},
+  {"id": "chick_khazna", "name": "Al Khazna Chicken Breast 500 g", "cat": "grocery", "icon": "🍗", "base": 26.5, "prices": {"lulu": 26.5}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-khazna-fresh-chicken-breast-boneless-500-g/p/441489/?convtobuom=1"}, "refs": {"lulu": "Al Khazna Fresh Chicken Breast Boneless 500 g"}, "verified": "2026-12-03"},
+  {"id": "det_persil", "name": "Persil Liquid Detergent 3 L", "cat": "household", "icon": "🧺", "base": 66.49, "prices": {"carrefour": 66.49}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/detergent-liquid/persil-liquid-detergent-gel-3l/p/969046"}, "refs": {"carrefour": "Persil Power Gel Liquid Laundry Detergent 3L"}, "verified": "2026-12-03"},
+  {"id": "tis_homemate", "name": "Home Mate Facial Tissue 5 x 150", "cat": "household", "icon": "🧻", "base": 9.8, "prices": {"lulu": 9.8}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"}, "refs": {"lulu": "Home Mate Facial Tissue 2ply 5 x 150 Sheets"}, "verified": "2026-12-03"},
+  {"id": "tis_scott", "name": "Scott Facial Tissue 5 x 190", "cat": "household", "icon": "🧻", "base": 14.9, "prices": {"lulu": 14.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"}, "refs": {"lulu": "Scott Facial Tissue 2ply Value Pack 5 x 190 Sheets"}, "verified": "2026-12-03"},
+  {"id": "tis_kleenex", "name": "Kleenex Facial Tissue 5 x 170", "cat": "household", "icon": "🧻", "base": 12.9, "prices": {"lulu": 12.9}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"}, "refs": {"lulu": "Kleenex Home Decor Facial Tissue 2ply Value Pack 5 x 170 Sheets"}, "verified": "2026-12-03"},
+  {"id": "rice5", "name": "Basmati rice 5 kg", "cat": "grocery", "icon": "🍚", "base": 24.95, "verified": "2026-12-03", "prices": {"lulu": 24.95, "carrefour": 25.99, "noonminutes": 28.7}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/", "carrefour": "https://www.carrefouruae.com/mafuae/en/indian-basmati-rice/crf-premium-long-gr-bsmt-rice-5kg/p/1520538", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"}, "refs": {"lulu": "Mahin Basmati 5kg", "carrefour": "Carrefour Premium Basmati 5kg", "noonminutes": "Daawat Devaaya 5Kg (closest match)"}},
+  {"id": "eggs30", "name": "Eggs, tray of 30", "cat": "grocery", "icon": "🥚", "base": 14.9, "verified": "2026-12-03", "prices": {"lulu": 14.9, "carrefour": 22.29, "noonminutes": 23.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/", "carrefour": "https://www.carrefouruae.com/mafuae/en/white-eggs/saha-eggs-white-medium-x30/p/253894", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z78626810767DCA2C51E0Z-1/"}, "refs": {"lulu": "Al Tamam Medium 30", "carrefour": "Saha Medium 30", "noonminutes": "Al Ain Farms Medium 30 (closest match)"}},
+  {"id": "milk1", "name": "Fresh milk 1 L", "cat": "grocery", "icon": "🥛", "base": 6.69, "verified": "2026-12-03", "prices": {"carrefour": 6.69, "lulu": 7.5, "noonminutes": 7.1}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/full-fat-milk/al-ain-milk-full-cream-1l/p/391446", "lulu": "https://gcc.luluhypermarket.com/en-ae/almarai-fresh-milk-full-fat-1-litre/p/7549/", "noonminutes": "https://minutes.noon.com/uae-en/now-product/Z50D695148125873D5D7DZ-1/"}, "refs": {"carrefour": "Al Ain Farms Fresh Milk", "lulu": "Almarai Fresh Milk", "noonminutes": "Al Ain Farms Full Cream 1L"}},
+  {"id": "ulmilk1", "name": "Long life milk 1 L", "cat": "grocery", "icon": "🧃", "base": 4.75, "verified": "2026-12-03", "prices": {"lulu": 4.75, "carrefour": 4.89}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1", "carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-full-fat/crf-uht-milk-full-f-1l/p/2190706"}, "refs": {"lulu": "Hayatna Long Life", "carrefour": "Carrefour UHT 1L"}},
+  {"id": "ulmilk4", "name": "Long life milk 4 x 1 L", "cat": "grocery", "icon": "🧃", "base": 15.79, "prices": {"carrefour": 15.79, "lulu": 16.5, "amazon": 13.79}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/uht-milk-full-fat/crf-uht-milk-full-f-1lx4/p/2190708", "lulu": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4", "amazon": "https://www.amazon.ae/Al-Ain-Farms-Full-Cream/dp/B07NF5KL6X"}, "refs": {"carrefour": "Carrefour UHT 1L x4", "lulu": "Almarai 4 x 1L", "amazon": "Al Ain UHT Full Cream 1L x 4"}, "verified": "2026-12-03"},
+  {"id": "oil5", "name": "Sunflower oil 5 L", "cat": "grocery", "icon": "🫒", "base": 58.9, "verified": "2026-12-03", "prices": {"lulu": 58.9, "carrefour": 65.79, "noonminutes": 49.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/", "carrefour": "https://www.carrefouruae.com/mafuae/en/sunflower-oil/crf-sunflower-oil-5l/p/1331165", "noonminutes": "https://www.noon.com/uae-en/N12280249A/p/"}, "refs": {"lulu": "LuLu Sunflower Oil 5L", "carrefour": "Carrefour Sunflower Oil 5L", "noonminutes": "Noor Sunflower Oil 5L (closest match)"}},
+  {"id": "bread", "name": "Sliced white bread 600 g", "cat": "grocery", "icon": "🍞", "base": 3.29, "verified": "2026-12-03", "prices": {"carrefour": 3.29}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/white-sliced-bread/crf-white-bread-600g/p/1449504"}, "refs": {"carrefour": "Carrefour White Bread 600g"}},
+  {"id": "chicken", "name": "Chicken breast 500 g", "cat": "grocery", "icon": "🍗", "base": 23.95, "verified": "2026-12-03", "prices": {"lulu": 23.95}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/asaffa-fresh-chicken-breast-bonelessskinless-500-g/p/328355/"}, "refs": {"lulu": "A'Saffa Chicken Breast 500g"}},
+  {"id": "detergent", "name": "Laundry detergent 3 L", "cat": "household", "icon": "🧺", "base": 66.49, "verified": "2026-12-03", "prices": {"carrefour": 66.49}, "links": {"carrefour": "https://www.carrefouruae.com/mafuae/en/detergent-liquid/persil-liquid-detergent-gel-3l/p/969046"}, "refs": {"carrefour": "Persil 3L"}},
+  {"id": "tissue", "name": "Facial tissue, 5 boxes", "cat": "household", "icon": "🧻", "base": 9.8, "verified": "2026-12-03", "prices": {"lulu": 9.8}, "links": {"lulu": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"}, "refs": {"lulu": "Home Mate 5x150"}},
+  {"id": "water", "name": "Drinking water 6 × 1.5 L", "cat": "grocery", "icon": "💧", "base": 0, "unverified": true, "prices": {}},
+  {"id": "sugar", "name": "White sugar 5 kg", "cat": "grocery", "icon": "🧂", "base": 0, "unverified": true, "prices": {}},
+  {"id": "lentils", "name": "Red lentils 1 kg", "cat": "grocery", "icon": "🫘", "base": 0, "unverified": true, "prices": {}},
+  {"id": "yoghurt", "name": "Yoghurt 1 kg", "cat": "grocery", "icon": "🥣", "base": 0, "unverified": true, "prices": {}},
+  {"id": "dishsoap", "name": "Dishwashing liquid 1 L", "cat": "household", "icon": "🧴", "base": 0, "unverified": true, "prices": {}},
+  {"id": "cleaner", "name": "Floor cleaner 2 L", "cat": "household", "icon": "🧽", "base": 0, "unverified": true, "prices": {}},
+  {"id": "bags", "name": "Garbage bags 30 pcs", "cat": "household", "icon": "🗑️", "base": 0, "unverified": true, "prices": {}},
+  {"id": "diapers", "name": "Baby diapers jumbo pack", "cat": "household", "icon": "👶", "base": 0, "unverified": true, "prices": {}},
+  {"id": "pepsi", "name": "Soft drinks 12 × 330 ml", "cat": "grocery", "icon": "🥤", "base": 0, "unverified": true, "prices": {}},
+  {"id": "coffee", "name": "Instant coffee 200 g", "cat": "grocery", "icon": "☕", "base": 0, "unverified": true, "prices": {}},
+  {"id": "cheese", "name": "Cheese slices 200 g", "cat": "grocery", "icon": "🧀", "base": 0, "unverified": true, "prices": {}},
+  {"id": "dates", "name": "Dates 500 g", "cat": "grocery", "icon": "🌴", "base": 0, "unverified": true, "prices": {}}
+];
+
+/* restaurants — delivery-app prices, also unverified */
+var DISHES = [
+  { id:'biryani', name:'Chicken biryani',       cat:'food', icon:'🍛', base:0, unverified:true, prices:{} },
+  { id:'burger',  name:'Beef burger meal',      cat:'food', icon:'🍔', base:0, unverified:true, prices:{} },
+  { id:'pizza',   name:'Family pizza (large)',  cat:'food', icon:'🍕', base:0, unverified:true, prices:{} },
+  { id:'shawarma',name:'Chicken shawarma plate',cat:'food', icon:'🌯', base:0, unverified:true, prices:{} },
+  { id:'mandi',   name:'Chicken mandi plate',   cat:'food', icon:'🍗', base:0, unverified:true, prices:{} }
+];
+
+var VARIANTS = {
+  egg_balad:   ['albalad', 'al balad', 'balad eggs', 'albalad eggs', 'indian eggs'],
+  egg_tamam:   ['altamam', 'al tamam', 'tamam', 'tamam eggs'],
+  egg_fadeel:  ['alfadeel', 'al fadeel', 'fadeel', 'fadeel eggs'],
+  egg_alain:   ['alain eggs', 'al ain eggs', 'alain farms'],
+  chick_khazna:['alkhazna', 'al khazna', 'khazna'],
+  milk_rawabi: ['alrawabi', 'al rawabi', 'rawabi'],
+  milk_alain:  ['alain milk', 'al ain milk', 'alain farms milk'],
+  det_persil:  ['persil', 'persil gel', 'persil liquid', 'laundry detergent', 'detergent',
+                'washing liquid', 'washing powder', 'surf', 'ariel', 'tide', 'omo'],
+  chick_asaffa:['asaffa', 'saffa', 'asaffa chicken', 'chicken breast', 'boneless chicken', 'chicken fillet'],
+  bread_lusine:['lusine', 'lusine bread', 'sliced bread'],
+  rice5:   ['rice', 'basmati', 'basmati rice', 'rice 5kg', 'rice 5 kg', 'biriyani rice', 'biryani rice', 'long grain rice', 'raw rice'],
+  eggs30:  ['egg', 'eggs', 'egg tray', 'tray of eggs', '30 eggs', 'eggs 30', 'brown eggs', 'white eggs', 'large egg', 'large eggs',
+            'medium egg', 'medium eggs', 'small egg', 'small eggs', 'egg 30', 'eggs tray'],
+  milk1:   ['milk', 'fresh milk', 'milk 1l', 'milk 1 litre', 'full cream milk', 'liquid milk', 'fresh milk 1l'],
+  milk2:   ['milk 2l', 'milk 2 litre', '2 litre milk', 'fresh milk 2l'],
+  ulmilk1: ['long life milk', 'uht milk', 'longlife milk', 'long life', 'uht', 'long life milk 1l',
+            'long life milk 1 litre', 'uht milk 1l', 'tetra milk', 'long life full fat milk'],
+  ulmilk4: ['long life milk 4x1', 'uht milk 4', 'long life milk pack of 4', 'long life milk 4 litre'],
+  freshmilk4: ['fresh milk 4x1', 'fresh milk pack of 4', 'milk 4 litre'],
+  oil5:    ['oil', 'sunflower oil', 'cooking oil', 'oil 5l', 'oil 5 litre', 'vegetable oil'],
+  oil15:   ['oil 1.5l', 'sunflower oil 1.5l', 'small oil'],
+  bread:   ['bread', 'sliced bread', 'white bread', 'toast', 'bread 600g', 'loaf'],
+  chicken: ['chicken', 'chicken breast', 'chicken 500g', 'boneless chicken', 'poultry'],
+  sugar5:  ['sugar', 'white sugar', 'sugar 5kg'],
+  water:   ['water', 'drinking water', 'mineral water', 'water bottles', 'water 1.5l'],
+  lentils: ['lentils', 'dal', 'red lentils', 'daal'],
+  yoghurt: ['yoghurt', 'yogurt', 'curd', 'labneh'],
+  detergent: ['detergent', 'laundry detergent', 'washing powder', 'laundry liquid', 'washing detergent', 'persil', 'ariel'],
+  tissue:  ['tissue', 'tissues', 'facial tissue', 'tissue box', 'tissue paper'],
+  dishsoap:['dish soap', 'dishwashing', 'dishwashing liquid', 'washing up liquid', 'fairy'],
+  cleaner: ['floor cleaner', 'cleaner', 'dettol', 'disinfectant', 'cleaning liquid'],
+  bags:    ['garbage bags', 'trash bags', 'bin bags', 'rubbish bags'],
+  diapers: ['diapers', 'diaper', 'nappies', 'pampers', 'baby diapers'],
+  pepsi:   ['soft drinks', 'pepsi', 'coke', 'cola', 'drinks', 'soda', 'cans'],
+  coffee:  ['coffee', 'instant coffee', 'nescafe', 'coffee powder'],
+  cheese:  ['cheese', 'cheese slices', 'cheese 200g'],
+  dates:   ['dates', 'date fruit', 'khalas dates'],
+  biryani: ['biryani', 'chicken biryani', 'mutton biryani'],
+  burger:  ['burger', 'beef burger', 'burger meal'],
+  pizza:   ['pizza', 'family pizza'],
+  shawarma:['shawarma', 'shawarma plate'],
+  mandi:   ['mandi', 'chicken mandi', 'kabsa']
+};
+/* fold every product's real name into the alias list, so a brand match
+   can never be outranked by an unrelated item that merely shares one word */
+Object.keys(VARIANTS).forEach(function(id){ VARIANTS[id].push(id); });
+CATALOG.concat(DISHES).forEach(function(p){
+  var n = normalise(p.name);
+  var list = VARIANTS[p.id] || (VARIANTS[p.id] = []);
+  if (list.indexOf(n) === -1) list.push(n);
+  var brand = n.split(' ')[0];
+  if (brand.length > 2 && list.indexOf(brand) === -1) list.push(brand);
+});
+
+
+/* words that describe a variant, not the product itself */
+var NOISE = ['large','medium','small','xl','jumbo','fresh','frozen','organic','premium','best','cheap','buy','the','a','an',
+             'pack','packet','box','bottle','kg','g','ml','l','litre','liter','piece','pcs','x','of','some','for'];
+
+function normalise(s){
+  return String(s || '').toLowerCase()
+    .replace(/['\u2019]/g, '')
+    .replace(/(\d)([a-z])/g, '$1 $2')
+    .replace(/([a-z])(\d)/g, '$1 $2')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function findProduct(q){
+  var s = normalise(q);
+  if (!s) return null;
+  var all = CATALOG.concat(DISHES);
+  var words = s.split(' ').filter(function(w){ return w.length > 1 || /^\d+$/.test(w); });
+
+  /* meaning-bearing words she typed — a match must explain ALL of them */
+  var IMPORTANT = ['long', 'life', 'uht', 'fresh', 'uht', 'full', 'fat', 'low', 'skimmed', 'whole',
+                   'large', 'medium', 'small', 'brown', 'white', 'basmati', 'sunflower', 'canola',
+                   'olive', 'red', 'green', 'instant', 'diet', 'zero', 'organic', 'baby', 'jumbo'];
+  var typedImportant = words.filter(function(w){
+    return IMPORTANT.indexOf(w) !== -1 || /^\d+$/.test(w);
+  });
+
+  function covers(p, w){
+    var n = normalise(p.name);
+    var al = (VARIANTS[p.id] || []).join(' ');
+    return n.indexOf(w) !== -1 || al.indexOf(w) !== -1;
+  }
+
+  /* 1. exact name match */
+  for (var i = 0; i < all.length; i++){
+    if (normalise(all[i].name) === s) return all[i];
+  }
+
+  /* 2. exact variant-alias match */
+  for (var j = 0; j < all.length; j++){
+    var al = VARIANTS[all[j].id] || [];
+    if (al.indexOf(s) !== -1) return all[j];
+  }
+
+  /* 3. candidate scoring: every important word she typed must be explained */
+  var scored = [];
+  all.forEach(function(p){
+    var n = normalise(p.name);
+    var aliases = VARIANTS[p.id] || [];
+    var haystack = n + ' ' + aliases.join(' ');
+
+    /* reject if a distinguishing word she typed is absent from this product */
+    var missing = typedImportant.filter(function(w){ return haystack.indexOf(w) === -1; });
+    if (missing.length) return;
+
+    /* name words actually found */
+    var nameWords = n.split(' ');
+    var hit = words.filter(function(w){ return haystack.indexOf(w) !== -1; }).length;
+    var hitName = words.filter(function(w){ return nameWords.indexOf(w) !== -1; }).length;
+    if (!hit) return;
+    scored.push({ p: p, score: hitName * 10 + hit });
+  });
+
+  if (scored.length){
+    scored.sort(function(a, b){
+      if (b.score !== a.score) return b.score - a.score;
+      /* if she mentioned a pack number, prefer the product that has it */
+      var num = s.match(/\b(2|4|6|12|24)\b/);
+      if (num){
+        var an = normalise(a.p.name).indexOf(num[1]) !== -1;
+        var bn = normalise(b.p.name).indexOf(num[1]) !== -1;
+        if (an !== bn) return bn - an;
+      }
+      return normalise(a.p.name).length - normalise(b.p.name).length;
+    });
+    return scored[0].p;
+  }
+
+  /* 4. for a single generic word, fall back to the plain product */
+  if (words.length === 1){
+    for (var m = 0; m < all.length; m++){
+      var nm = normalise(all[m].name);
+      var ali = (VARIANTS[all[m].id] || []);
+      if (nm.split(' ').indexOf(words[0]) !== -1) return all[m];
+      if (ali.indexOf(words[0]) !== -1) return all[m];
+    }
+  }
+
+  /* 5. nothing matched — return null so it is added as her own item */
+  return null;
+}
+
+/* Anything not in the verified table gets NO invented price.
+   It is still accepted, but shown as "check live price" with store links. */
+function guessProduct(q){
+  var s = normalise(q);
+  if (!s) return null;
+  return {
+    id: 'unknown-' + s.replace(/\s+/g,'-'),
+    name: String(q).trim(),
+    cat: 'grocery',
+    icon: '🔍',
+    base: 0,
+    unverified: true,
+    prices: {}
+  };
+}
+
+function resolveProduct(q){
+  return findProduct(q) || guessProduct(q);
+}
+
+/* =====================================================================
+   STATE
+   ===================================================================== */
+var STARTER_LIST = [
+  { id:'seed-1', cat:'grocery',   name:'Milk, eggs & bread',            where:'any', restaurant:'', price:45, qty:1 ,
+    link:'https://www.talabat.com/uae'},
+  { id:'seed-2', cat:'household', name:'Laundry detergent & tissues',   where:'any', restaurant:'', price:120, qty:1 },
+  { id:'seed-3', cat:'food',      name:'Chicken biryani + drinks',      where:'any', restaurant:'Any restaurant', price:85, qty:1 }
+];
+var LIST_SEEDED = store.get('bw_list_seeded', false);
+var state = {
+  tab: 'list',
+  amount: store.get('bw_amount', 250),
+  wallet: store.get('bw_wallet', JSON.parse(JSON.stringify(DEFAULT_WALLET))),
+  custom: store.get('bw_custom', []),
+  spend: store.get('bw_spend', {}),
+  list: store.get('bw_list', LIST_SEEDED ? [] : STARTER_LIST),
+  cart: store.get('bw_cart', []),
+  editingId: null,
+  storeFilter: 'all',
+  query: ''
+};
+if (!LIST_SEEDED){ store.set('bw_list_seeded', true); store.set('bw_list', state.list); }
+function saveAmount(){ store.set('bw_amount', state.amount); }
+function saveWallet(){ store.set('bw_wallet', state.wallet); }
+function saveCustom(){ store.set('bw_custom', state.custom); }
+function saveSpend(){ store.set('bw_spend', state.spend); }
+function saveList(){ store.set('bw_list', state.list); store.set('bw_list_seeded', true); }
+function saveCart(){ store.set('bw_cart', state.cart); }
+
+var CATS = {
+  grocery:   { label:'Grocery item',      icon:'🥦', stores:GROCERY_STORES, foodOnly:false },
+  household: { label:'Household product', icon:'🧺', stores:HOUSEHOLD_STORES, foodOnly:false },
+  food:      { label:'Restaurant food',   icon:'🍽️', stores:FOOD_PLATFORMS.concat(['direct']), foodOnly:true },
+  other:     { label:'Something else',    icon:'📦', stores:null, foodOnly:false }
+};
+
+function allOffers(){ return state.custom.concat(OFFERS); }
+function walletCards(){
+  return CARDS.filter(function(c){ return !!state.wallet[c.id]; });
+}
+
+/* =====================================================================
+   PURE CALC ENGINE
+   ===================================================================== */
+function offerStatus(o, d){
+  d = d || today();
+  if (o.from && parseISO(o.from) > d) return 'upcoming';
+  if (o.till && parseISO(o.till) < d) return 'expired';
+  return 'active';
+}
+function runsToday(o, d){
+  d = d || today();
+  if (!o.days || !o.days.length) return true;
+  return o.days.indexOf(d.getDay()) !== -1;
+}
+/* instant saving of an offer for a basket amount */
+function offerSaving(o, amount){
+  if (o.variable) return 0;
+  if (o.pct){
+    var s = amount * o.pct;
+    if (o.cap) s = Math.min(s, o.cap);
+    return s;
+  }
+  if (o.flat){
+    return Math.min(o.flat, amount);
+  }
+  return 0;
+}
+/* card cashback on a basket, capped by monthly cap (minus spend already logged) */
+function cashbackFor(card, storeKey, amount, spendSoFar){
+  if (!card) return 0;
+  /* supermarket rates never apply to food-delivery platforms or the restaurant itself */
+  if (FOOD_PLATFORMS.indexOf(storeKey) !== -1 || storeKey === 'direct') return 0;
+  var rate = card.grocery;
+  if (card.luluOnly && storeKey !== 'lulu') rate = card.altRate || 0;
+  if (!rate) return 0;
+  var gross = amount * rate;
+  if (card.groceryCap){
+    var used = Math.min(spendSoFar || 0, card.groceryCap);
+    var left = Math.max(card.groceryCap - used, 0);
+    gross = Math.min(gross, left);
+  }
+  return gross;
+}
+/* day-match label */
+function dayLabel(o){
+  if (!o.days || !o.days.length) return '';
+  return o.days.map(function(d){ return DAYSHORT[d]; }).join(' & ');
+}
+
+/* Build ranked store recommendations for an amount + wallet */
+function recommendations(amount, opts){
+  opts = opts || {};
+  var d = today();
+  var held = {};
+  walletCards().forEach(function(c){ held[c.id] = c; });
+
+  var candidates = STORES.slice();
+  if (opts.foodOnly){
+    candidates = candidates.filter(function(s){ return FOOD_PLATFORMS.indexOf(s.key) !== -1; });
+  } else if (opts.groceryOnly){
+    candidates = candidates.filter(function(s){ return GROCERY_STORES.indexOf(s.key) !== -1; });
+  }
+
+  var recs = candidates.map(function(st){
+    var options = [];
+    var onceHint = null;
+
+    allOffers().forEach(function(o){
+      if (o.store !== st.key) return;
+      if (o.variable) return;
+      if (offerStatus(o, d) !== 'active') return;
+      if (!runsToday(o, d)) return;
+      if (o.min && amount < o.min) return;
+      if (o.card !== 'any' && !held[o.card]) return;
+
+      var save = offerSaving(o, amount);
+      if (save <= 0) return;
+
+      /* one-time coupons (e.g. first order) shown as a hint, not ranked */
+      if (o.once){ if (!onceHint) onceHint = o; return; }
+
+      var isCardCode = (o.card !== 'any');
+      options.push({
+        type: isCardCode ? 'offer' : 'code',
+        title: o.title,
+        save: save,
+        code: o.code || '',
+        offer: o,
+        cardId: o.card,
+        todayOnly: !!(o.days && o.days.length)
+      });
+    });
+
+    /* best card cashback option (independent of codes) */
+    var bestCb = null;
+    Object.keys(held).forEach(function(cid){
+      var c = held[cid];
+      var cb = cashbackFor(c, st.key, amount, state.spend[cid] || 0);
+      if (cb > 0 && (!bestCb || cb > bestCb.save)){
+        bestCb = { type:'cashback', title: c.name + ' cashback', save: cb, offer: null, cardId: cid, todayOnly:false, code:'' };
+      }
+    });
+    if (bestCb) options.push(bestCb);
+
+    options.sort(function(a,b){ return b.save - a.save; });
+
+    return {
+      store: st,
+      best: options[0] || null,
+      alt: options[1] || null,
+      all: options,
+      onceHint: onceHint
+    };
+  });
+
+  /* paying the restaurant directly usually skips platform mark-ups */
+  if (opts.foodOnly){
+    var directSave = amount * 0.15;
+    recs.push({
+      store: DIRECT_STORE,
+      best: { type:'direct', title:'Order direct — usually ~15% cheaper than apps (estimate)', save: directSave, code:'', offer:null, cardId:'any' },
+      alt: null, all: [], onceHint: null
+    });
+  }
+
+  return recs.sort(function(a,b){
+    var sa = a.best ? a.best.save : -1, sb = b.best ? b.best.save : -1;
+    if (sb !== sa) return sb - sa;
+    return a.store.name.localeCompare(b.store.name);
+  });
+}
+
+function bestOverall(amount){
+  var recs = recommendations(amount);
+  for (var i=0;i<recs.length;i++){ if (recs[i].best) return recs[i]; }
+  return null;
+}
+
+/* ---------- PLAN AN ITEM: what is the best route for THIS request? ---------- */
+function planItem(item){
+  var amount = (Number(item.price) || 0) * (Number(item.qty) || 1);
+  var cat = CATS[item.cat] || CATS.other;
+  var opts = {};
+  if (item.cat === 'food') opts.foodOnly = true;
+  else if (item.cat === 'grocery' || item.cat === 'household') opts.groceryOnly = true;
+
+  var recs = recommendations(amount, opts);
+
+  /* if she named a platform/store, prefer it but still show others */
+  var filtered = recs;
+  if (item.where && item.where !== 'any'){
+    filtered = recs.filter(function(r){ return r.store.key === item.where; });
+  }
+  if (item.cat === 'household'){
+    filtered = filtered.filter(function(r){ return HOUSEHOLD_STORES.indexOf(r.store.key) !== -1; });
+  }
+  var ranked = (filtered.length ? filtered : recs);
+  var withBest = ranked.filter(function(r){ return r.best; });
+
+  var out = {
+    amount: amount,
+    best: withBest[0] || null,
+    alternatives: withBest.slice(1, 3),
+    locked: (item.where && item.where !== 'any') ? storeByKey(item.where) : null
+  };
+  out.saving = out.best ? out.best.best.save : 0;
+  out.eff = Math.max(amount - out.saving, 0);
+  return out;
+}
+
+/* best single store if she wants to buy all grocery+household in one go */
+function consolidationTip(){
+  var items = state.list.filter(function(i){ return i.cat === 'grocery' || i.cat === 'household' || i.cat === 'other'; });
+  if (items.length < 2) return null;
+  var totals = {};
+  items.forEach(function(it){
+    var plan = planItem(it);
+    plan.alternatives.concat(plan.best ? [plan.best] : []).forEach(function(r){
+      if (!r.best) return;
+      if (totals[r.store.key] === undefined) totals[r.store.key] = { store:r.store, sum:0, count:0 };
+      totals[r.store.key].sum += r.best.save;
+      totals[r.store.key].count += 1;
+    });
+  });
+  var bestK = null;
+  Object.keys(totals).forEach(function(k){
+    if (totals[k].count < 2) return;
+    if (!bestK || totals[k].sum > totals[bestK].sum) bestK = k;
+  });
+  return bestK ? totals[bestK] : null;
+}
+
+function listTotals(){
+  var cart = 0, save = 0;
+  state.list.forEach(function(it){
+    var p = planItem(it);
+    cart += p.amount; save += p.saving;
+  });
+  return { cart: cart, save: save, pay: Math.max(cart - save, 0), count: state.list.length };
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+function renderDate(){
+  var d = today();
+  $('datepill').textContent = DAYSHORT[d.getDay()] + ', ' + d.getDate() + ' ' +
+    ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function renderBest(){
+  if (!$('bestTitle')) return;
+  var r = bestOverall(state.amount);
+  if (!r || !r.best){
+    $('bestTitle').textContent = 'No card offers match yet';
+    $('bestSub').textContent = 'Add a card in “My cards” or increase the basket value.';
+    $('bestEff').textContent = '—'; $('bestSave').textContent = '';
+    return;
+  }
+  var b = r.best;
+  $('bestTitle').textContent = r.store.name + ' — ' + b.title;
+  var eff = Math.max(state.amount - b.save, 0);
+  $('bestEff').textContent = 'AED ' + aedShort(eff);
+  $('bestSave').textContent = 'save AED ' + aedShort(b.save);
+  var bits = [];
+  if (b.code && b.code !== 'Check bank') bits.push('code ' + b.code);
+  if (b.todayOnly) bits.push('today only');
+  bits.push('vs full price ' + aed(state.amount));
+  $('bestSub').textContent = bits.join(' · ');
+}
+
+function renderWalletChips(){
+  var el = $('walletchips'); if (!el) return; el.innerHTML = '';
+  var cards = walletCards();
+  if (!cards.length){ el.innerHTML = '<span class="chip-mini">no cards selected</span>'; return; }
+  cards.forEach(function(c){
+    var s = document.createElement('span');
+    s.className = 'chip-mini';
+    s.textContent = c.bank;
+    el.appendChild(s);
+  });
+}
+
+function tileHTML(st){
+  return '<div class="tile" style="background:' + st.color + ';color:' + st.ink + '">' +
+    esc(st.short).replace('\n','<br>') + '</div>';
+}
+
+function renderResults(){
+  var holder = $('results');
+  var recs = recommendations(state.amount);
+  holder.innerHTML = '';
+  $('dealHint').textContent = aed(state.amount) + ' basket · ' + (walletCards().length) + ' cards on';
+
+  recs.forEach(function(r, idx){
+    var b = r.best;
+    var div = document.createElement('div');
+    div.className = 'res' + (idx === 0 && b ? ' top' : '') + (!b ? ' expiredish' : '');
+    var codeTag = '';
+    if (b && b.code && b.code.indexOf('Check') === -1 && b.code.indexOf('FABDEC') === 0){
+      codeTag = '<span class="tag gold">code ' + esc(b.code.replace('*','')) + '*</span>';
+    } else if (b && b.code && b.code.indexOf('Check') === -1){
+      codeTag = '<span class="tag gold">code ' + esc(b.code) + '</span>';
+    } else if (b && b.code && b.code.indexOf('Check') === 0){
+      codeTag = '<span class="tag blue">code in bank app</span>';
+    }
+
+    var todayTag = (b && b.todayOnly) ? '<span class="tag red">today only</span>' : '';
+
+    var effHTML = '—', saveHTML = '', pctHTML = '';
+    if (b){
+      var eff = Math.max(state.amount - b.save, 0);
+      effHTML = 'AED ' + aedShort(eff);
+      saveHTML = 'save AED ' + aedShort(b.save);
+      pctHTML = Math.round(b.save / state.amount * 100) + '% off';
+    }
+
+    var altHTML = '';
+    if (r.alt){
+      altHTML = '<div class="alt">Alt: ' + esc(r.alt.title) + ' — save AED ' + aedShort(r.alt.save) + '</div>';
+    } else if (!b){
+      altHTML = '<div class="alt">No offer matches this basket today — but catalog deals may still apply in-store.</div>';
+    }
+    if (r.onceHint){
+      altHTML += '<div class="alt">One-time deal: ' + esc(r.onceHint.title) + ' (first order only)</div>';
+    }
+
+    div.innerHTML =
+      (idx === 0 && b ? '<div class="bestbadge">BEST PICK</div>' : '') +
+      tileHTML(r.store) +
+      '<div class="body">' +
+        '<div class="store">' + esc(r.store.name) + '</div>' +
+        '<div class="title">' + (b ? esc(b.title) : 'No card offer today') + '</div>' +
+        '<div class="meta">' + todayTag + codeTag +
+          (b && b.type === 'cashback' ? '<span class="tag green">cashback</span>' : '') +
+          (b && b.type === 'code' ? '<span class="tag">any card</span>' : '') +
+        '</div>' +
+        altHTML +
+      '</div>' +
+      '<div class="right">' +
+        '<div class="eff">' + effHTML + '</div>' +
+        (saveHTML ? '<div class="save">' + saveHTML + '</div>' : '') +
+        (pctHTML ? '<div class="pct">' + pctHTML + '</div>' : '') +
+        (r.store.url ? '<a class="gobtn" href="' + r.store.url + '"' + linkAttrs(r.store.url) + '>Open store ↗</a>' : '') +
+      '</div>';
+    holder.appendChild(div);
+  });
+}
+
+function renderTodayStrip(){
+  var d = today();
+  var todays = allOffers().filter(function(o){
+    return !o.variable && o.days && o.days.length && runsToday(o, d) && offerStatus(o, d) === 'active';
+  });
+  var el = $('todayStrip');
+  if (!el) return;
+  if (!todays.length){ el.innerHTML = ''; return; }
+  var html = '<div class="divider"></div><div class="sechead"><h2>Running only today (' + DAYNAMES[d.getDay()] + ')</h2><span class="hint">plan the basket</span></div>';
+  todays.forEach(function(o){
+    var st = storeByKey(o.store);
+    var held = (o.card === 'any') || state.wallet[o.card];
+    html += '<div class="offer"><div class="toprow"><div><div class="who">' + esc(st.name) + '</div>' +
+      '<div class="deal">' + esc(o.title) + '</div></div>' +
+      '<div class="pctbadge">' + Math.round(o.pct*100) + '%</div></div>' +
+      '<div class="tags"><span class="tag red">' + esc(dayLabel(o)) + ' only</span>' +
+      (held ? '<span class="tag green">in your wallet</span>' : '<span class="tag">card not in wallet</span>') +
+      '</div></div>';
+  });
+  el.innerHTML = html;
+}
+
+
+/* =====================================================================
+   SEARCH UI
+   ===================================================================== */
+function renderSuggestionChips(){
+  var el = $('sugg');
+  var picks = ['rice', 'eggs', 'milk', 'oil', 'bread', 'detergent', 'tissue', 'water'];
+  el.innerHTML = picks.map(function(p){
+    return '<button data-q="' + esc(p) + '">' + esc(p) + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ addSearchTerm(b.getAttribute('data-q')); });
+  });
+}
+
+function renderQuickCats(){
+  var el = $('quickCats');
+  if (!el) return;
+  var picks = ['rice', 'eggs', 'milk', 'oil', 'bread', 'chicken', 'detergent', 'tissue', 'diapers'];
+  el.innerHTML = picks.map(function(p){
+    return '<button data-q="' + esc(p) + '">' + esc(p) + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ addSearchTerm(b.getAttribute('data-q')); });
+  });
+}
+
+function renderTray(){
+  var t = $('tray');
+  if (!state.cart.length){ t.innerHTML = ''; $('traybtns').innerHTML = ''; return; }
+  t.innerHTML = state.cart.map(function(p){
+    return '<span class="titem">' + p.icon + ' ' + esc(p.name) +
+      '<button class="x" data-rm="' + p.id + '">×</button></span>';
+  }).join('');
+  Array.prototype.forEach.call(t.querySelectorAll('[data-rm]'), function(b){
+    b.addEventListener('click', function(){
+      state.cart = state.cart.filter(function(x){ return x.id !== b.getAttribute('data-rm'); });
+      saveCart(); renderTray(); renderSearchResults();
+    });
+  });
+
+  var n = state.cart.length;
+  $('traybtns').innerHTML =
+    '<button class="go" id="doCompare">Compare ' + n + (n === 1 ? ' item' : ' items') + ' →</button>' +
+    '<button class="clr" id="clearCart">Clear</button>';
+  $('doCompare').addEventListener('click', function(){ renderSearchResults(); });
+  $('clearCart').addEventListener('click', function(){
+    state.cart = []; saveCart(); renderTray(); renderSearchResults(); $('q').value = '';
+  });
+}
+
+function addSearchTerm(term){
+  if (!String(term || '').trim()) return;
+  var p = resolveProduct(term);
+  if (!p) return;
+  if (state.cart.some(function(x){ return x.id === p.id; })){ toast('Already in the list'); $('q').value = ''; return; }
+  state.cart.push(p);
+  saveCart(); renderTray(); renderSearchResults();
+  $('q').value = '';
+  renderSuggestionChips();
+  toast(p.estimated ? ('Added ' + p.name + ' (estimated price)') : (p.name + ' added'));
+}
+
+function renderSearchResults(){
+  var wrap = $('resultsWrap');
+  var empty = $('resultsEmpty');
+
+  if (!state.cart.length){
+    wrap.style.display = 'none';
+    empty.style.display = '';
+    renderQuickCats();
+    return;
+  }
+  empty.style.display = 'none';
+  wrap.style.display = '';
+
+  var plans = state.cart.map(priceCompare);
+  var priced = plans.filter(function(pl){ return pl.cheapest; });
+  var totalList = 0, totalPay = 0;
+  priced.forEach(function(pl){ totalList += pl.cheapest.list; totalPay += pl.cheapest.pay; });
+  var totalSave = totalList - totalPay;
+  var nUnverified = plans.length - priced.length;
+
+  if (!priced.length){
+    $('resultsEmpty').style.display = 'none';
+    wrap.style.display = '';
+    wrap.innerHTML = '<div class="verdict"><div class="vlbl">No verified prices yet</div>' +
+      '<div class="vsub" style="margin-top:6px">These items aren\'t in the price-verified list yet. Open the stores below to check live prices.</div></div>';
+    return;
+  }
+
+  /* headline verdict */
+  var where = priced.map(function(pl){
+    return esc(pl.cheapest.store.name) + ' <span style="opacity:.65">(' + esc(pl.product.name) + ')</span>';
+  }).join('<br>');
+
+  var html = '<div class="verdict">' +
+    '<div class="vlbl">Buy each item here</div>' +
+    '<div class="vsub" style="font-size:12.5px;line-height:1.7;margin-top:6px">' + where + '</div>' +
+    '<div style="margin-top:7px;font-size:10.5px;line-height:1.5;background:rgba(255,255,255,.10);border-radius:8px;padding:6px 9px">' +
+      (function(){ var s = liveStatus(); if (!s) return '\u23f1 Prices come straight from each store\'s product page \u2014 tap <b>Open exact product</b> for the store\'s own price at that second.'; var dot = s.mins < 15 ? '\ud83d\udfe2' : (s.mins < 90 ? '\ud83d\udfe1' : '\ud83d\udd34'); return dot + ' <b>Live prices</b> \u2014 refreshed ' + s.text + '. Tap <b>Open exact product</b> for the store\'s own price at that second.'; })() +
+    '</div>' +
+    '<div class="vpay">AED ' + aedShort(totalPay) + '<small>total after card offers · full price AED ' + aedShort(totalList) +
+      (totalSave > 0.5 ? ' · you save AED ' + aedShort(totalSave) : '') +
+      (nUnverified ? ' · ' + nUnverified + ' item(s) need a live price check' : '') + '</small></div>' +
+    (totalPay < 100 ? '<div style="margin-top:8px;font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:7px 10px">💡 Under AED 100 — delivery fees will eat into this. LuLu and Carrefour both deliver free above about AED 100.</div>' : '') +
+  '</div>';
+
+  /* one-trip alternative */
+  var oneTrip = oneTripTotal(priced.map(function(pl){ return pl.product; }));
+  if (oneTrip && priced.length > 1){
+    html += '<div class="notice" style="margin-bottom:12px"><span>🛒</span><div>' +
+      '<b>One-store option:</b> get everything at <b>' + esc(oneTrip.store.name) + '</b> for <b>AED ' +
+      aedShort(oneTrip.pay) + '</b>' +
+      (function(){
+        var d = totalPay - oneTrip.pay;          /* + = one trip is cheaper */
+        if (d < -0.5) return ' — AED ' + aedShort(-d) + ' more than splitting, but one delivery';
+        if (d > 0.5)  return ' — saves AED ' + aedShort(d) + ' and one delivery';
+        return ' — same price as splitting, in one delivery';
+      })() +
+      (oneTrip.also.length ? ' · also ' + oneTrip.also.map(function(a){ return esc(a.store.name) + ' AED ' + aedShort(a.pay); }).join(', ') : '') +
+      '</div></div>';
+  }
+
+  /* per product */
+  plans.forEach(function(pl){
+    var p = pl.product;
+
+    /* --- product with no verified price yet --- */
+    if (!pl.rows.length){
+      var searchBtns = ['lulu','carrefour','noongrocery','amazon'].map(function(k){
+        var u = searchLink(k, p.name);
+        var st = storeByKey(k);
+        return '<a class="buybtn ghost" style="text-decoration:none;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:800;color:var(--green);border:1px solid var(--green);background:#fff" href="' + appLink(u, st.pkg) + '" target="_blank" rel="noopener noreferrer">' + esc(st.name) + ' 📱</a>';
+      }).join(' ');
+      html += '<div class="pcard">' +
+        '<div class="ph"><div class="ic">' + p.icon + '</div>' +
+          '<div class="nm"><b>' + esc(p.name) + '</b>' +
+          '<span style="color:#a4700f"><b>Price not verified yet</b> — open the store to see the live price</span></div>' +
+          '<button class="x" data-rmp="' + p.id + '">×</button></div>' +
+        '<div style="padding:11px 14px;display:flex;gap:7px;flex-wrap:wrap">' + searchBtns + '</div>' +
+      '</div>';
+      return;
+    }
+
+    var rows = pl.rows.map(function(r, i){
+      var isWin = (i === 0);
+      var saveTxt = r.save > 0.01
+        ? '<span>save AED ' + aedShort(r.save) + (r.offer && r.offer.code && r.offer.code.indexOf('Check') === -1 ? ' · code ' + esc(r.offer.code.replace('*','')) : '') + '</span>'
+        : '<span style="color:#9aa69f">no card offer</span>';
+      return '<div class="prow' + (isWin ? ' win' : '') + '"' + (r.exact ? ' data-go="' + esc(r.url) + '" style="cursor:pointer"' : '') + ' role="link" tabindex="0">' +
+        '<div class="rn"><b>' + esc(r.store.name) + (isWin ? '<span class="winbadge">CHEAPEST</span>' : '') + '</b>' +
+          '<span>' + (r.exact ? '🔗 ' + esc(r.ref || p.name) : esc('no exact page — opens a search')) + (function(){ var st = freshestStamp(p); return st ? ' <span style="color:' + ageColour(st) + ';font-weight:700">✓ price ' + priceAge(st) + '</span>' : ''; })() +
+          (r.store.free ? '<span style="display:block;color:#8a958e;font-size:10px">🚚 ' + esc(r.store.free) + '</span>' : '') + '</span></div>' +
+        '<div class="rp"><b>AED ' + aedShort(r.pay) + '</b>' + saveTxt + '</div>' +
+        '<a class="buybtn' + (isWin ? '' : ' ghost') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + (r.exact ? 'Open exact product' : 'Search') + ' ↗</a>' +
+      '</div>';
+    }).join('');
+
+    /* every other store still gets a line — she can see the whole market,
+       and tap straight through to check that store's live price */
+    if (pl.noPrice && pl.noPrice.length){
+      rows += '<div class="alsostores"><div class="aslbl">Also sells this — tap to check the live price</div>' +
+        pl.noPrice.map(function(r){
+          return '<div class="asrow">' +
+            '<div class="asn"><b>' + esc(r.store.name) + '</b>' +
+              '<span>' + esc(r.why || 'not checked today') +
+              (r.store.free ? ' · 🚚 ' + esc(r.store.free) : '') + '</span></div>' +
+            '<div class="asp">no price</div>' +
+            '<a class="asbtn" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">Search ↗</a>' +
+          '</div>';
+        }).join('') + '</div>';
+    }
+
+    var vh = voucherHint(p);
+    var hintHTML = '';
+    if (vh){
+      hintHTML = '<div class="striphint"><span>🎟️</span><div>Code <b>' + esc(vh.code) + '</b> at ' + esc(vh.store) +
+        ' needs AED ' + vh.min + ' — add AED ' + aedShort(vh.gap) + ' more to unlock it.</div></div>';
+    }
+
+    var winnerCodes = [];
+    allOffers().forEach(function(o){
+      if (!o.code || o.code.indexOf('Check') !== -1) return;
+      if (o.store !== pl.cheapest.store.key) return;
+      if (offerStatus(o) !== 'active') return;
+      winnerCodes.push(o);
+    });
+    var footHTML = '';
+    if (winnerCodes.length){
+      footHTML = '<div class="pfoot"><div class="lbl">Voucher codes at ' + esc(pl.cheapest.store.name) + '</div>' +
+        winnerCodes.map(function(o){
+          return '<span class="minitag" style="background:#fff;padding:5px 9px;font-size:11.5px;font-family:ui-monospace,Menlo,monospace;font-weight:800;letter-spacing:1px">' +
+            esc(o.code.replace('*','')) + '</span>';
+        }).join('') + '</div>';
+    }
+
+    html += '<div class="pcard">' +
+      '<div class="ph"><div class="ic">' + p.icon + '</div>' +
+        '<div class="nm"><b>' + esc(p.name) + '</b>' +
+        '<span>' + pl.rows.length + ' of ' + ((pl.noPrice || []).length + pl.rows.length) + ' store prices checked · cheapest ' + esc(pl.cheapest.store.name) + ' at AED ' + aedShort(pl.cheapest.pay) + '</span></div>' +
+        '<button class="x" data-rmp="' + p.id + '">×</button></div>' +
+      rows + hintHTML + footHTML +
+    '</div>';
+  });
+
+  wrap.innerHTML = html;
+
+  /* tapping anywhere on a row opens that exact product */
+  Array.prototype.forEach.call(wrap.querySelectorAll('.prow[data-go]'), function(row){
+    row.addEventListener('click', function(ev){
+      if (ev.target.closest('a')) return;            /* let the button do its thing */
+      window.open(row.getAttribute('data-go'), '_blank', 'noopener');
+    });
+    row.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        window.open(row.getAttribute('data-go'), '_blank', 'noopener');
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(wrap.querySelectorAll('[data-rmp]'), function(b){
+    b.addEventListener('click', function(){
+      state.cart = state.cart.filter(function(x){ return x.id !== b.getAttribute('data-rmp'); });
+      saveCart(); renderTray(); renderSearchResults();
+    });
+  });
+}
+
+
+/* ---------- My list tab ---------- */
+var WHERE_OPTIONS = {
+  grocery: { 'any':'Let the app choose (best offer)', 'noonminutes':'noon Minutes', 'noongrocery':'noon Grocery', 'amazonnow':'Amazon Now', 'carrefour':'Carrefour', 'adcoop':'Abu Dhabi Coop', 'lulu':'LuLu Hypermarket' },
+  household: { 'any':'Let the app choose (best offer)', 'amazon':'Amazon.ae', 'carrefour':'Carrefour', 'lulu':'LuLu Hypermarket', 'adcoop':'Abu Dhabi Coop', 'noongrocery':'noon Grocery' },
+  food: { 'any':'Let the app choose (best offer)', 'talabat':'Talabat', 'noonfood':'noon Food', 'direct':'Restaurant direct' },
+  other: { 'any':'Let the app choose (best offer)', 'amazon':'Amazon.ae', 'noongrocery':'noon Grocery', 'carrefour':'Carrefour', 'lulu':'LuLu Hypermarket', 'adcoop':'Abu Dhabi Coop' }
+};
+
+function renderList(){
+  var el = $('listItems');
+  var t = listTotals();
+  $('listCount').textContent = t.count ? t.count + (t.count === 1 ? ' request' : ' requests') : 'empty';
+
+  var tc = $('totalsCard');
+  if (!state.list.length){
+    tc.innerHTML = '<div class="lbl">The full list</div><div class="big">Nothing on the list yet</div>' +
+      '<div class="save">Add her first request below and I’ll start comparing.</div>';
+  } else {
+    tc.innerHTML = '<div class="row1"><div><div class="lbl">The full list · best route per item</div>' +
+      '<div class="big">AED ' + aedShort(t.pay) + '</div>' +
+      '<div class="save">✔ Saving AED ' + aedShort(t.save) + ' vs paying full price</div></div></div>' +
+      '<div class="cells">' +
+        '<div class="cell"><b>AED ' + aedShort(t.cart) + '</b><span>Full price</span></div>' +
+        '<div class="cell"><b>AED ' + aedShort(t.save) + '</b><span>Saved</span></div>' +
+        '<div class="cell"><b>' + t.count + '</b><span>Requests</span></div>' +
+      '</div>';
+  }
+
+  if (!state.list.length){
+    el.innerHTML = '<div class="empty">🥕 Nothing here yet. Tap “Add something to buy” and she can list a grocery item, a household product, or a dish from a specific restaurant.</div>';
+  } else {
+    el.innerHTML = state.list.map(function(it){
+      var plan = planItem(it);
+      var cat = CATS[it.cat] || CATS.other;
+      var routeHTML = '';
+
+      if (!it.price){
+        routeHTML = '<div class="route"><div class="rlbl">No price given</div><div class="rmain"><div class="rt">Add a price to compare routes</div></div></div>';
+      } else if (!plan.best){
+        routeHTML = '<div class="route"><div class="rlbl">Best route</div><div class="rmain"><div class="rt">No card offer matches — pay with whatever is handiest</div>' +
+          '<div class="rp">AED ' + aedShort(plan.amount) + '</div></div></div>';
+      } else {
+        var b = plan.best.best;
+        var codeTxt = (b.code && b.code.indexOf('Check') === -1) ? ' · code ' + b.code.replace('*','') : '';
+        var alts = plan.alternatives.map(function(r){ return 'vs ' + r.store.name + ' (' + aedShort(r.best.save) + ')'; }).join(' · ');
+        routeHTML = '<div class="route"><div class="rlbl">Best route' + (plan.locked ? ' · you chose ' + esc(plan.locked.name) : '') + '</div>' +
+          '<div class="rmain">' +
+            '<div class="rt">' + esc(plan.best.store.name) + ' — ' + esc(b.title) + codeTxt + '</div>' +
+            '<div class="rp">AED ' + aedShort(plan.eff) + '<small>save ' + aedShort(plan.saving) + '</small></div>' +
+          '</div>' +
+          (alts ? '<div class="alts">' + esc(alts) + '</div>' : '') +
+        '</div>';
+      }
+
+      var whereTxt = (it.where && it.where !== 'any') ? (WHERE_OPTIONS[it.cat] || {})[it.where] || it.where : 'any store';
+      var restTxt = (it.cat === 'food' && it.restaurant) ? ' · ' + it.restaurant : '';
+
+      return '<div class="item">' +
+        '<div class="head">' +
+          '<div class="catpill">' + cat.icon + '</div>' +
+          '<div class="nm"><b>' + esc(it.name) + '</b>' +
+            '<span>' + esc(cat.label) + restTxt + ' · ' + esc(whereTxt) + '</span></div>' +
+          '<div class="price"><b>' + (it.price ? 'AED ' + aedShort(plan.amount) : '—') + '</b>' +
+            '<span>' + (it.qty > 1 ? it.qty + ' × AED ' + aedShort(it.price) : 'est. price') + '</span></div>' +
+        '</div>' +
+        routeHTML +
+        actionButtonsHTML(it) +
+        '<div class="actions">' +
+          '<button data-edit="' + it.id + '">✏️ Edit</button>' +
+          '<button class="danger" data-del="' + it.id + '">Remove</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  bindListActions();
+
+  var cons = $('consolidate');
+  var tip = consolidationTip();
+  if (tip && tip.count >= 2){
+    cons.innerHTML = '<div class="notice" style="margin-top:6px"><span>🛒</span><div><b>One-trip idea:</b> buying ' +
+      tip.count + ' of her items together at <b>' + esc(tip.store.name) + '</b> stacks up about AED ' + aedShort(tip.sum) +
+      ' in savings — sometimes better than chasing the single best code per item across stores.</div></div>';
+  } else cons.innerHTML = '';
+}
+
+function actionButtonsHTML(it){
+  var plan = planItem(it);
+  var q = it.name;
+  var links = [];
+  if (it.cat === 'food'){
+    var rl = restaurantLinks(it.restaurant || it.name);
+    rl.forEach(function(l){
+      if (l.label === 'Call directly') return;
+      links.push('<a class="shopbtn" href="' + l.url + '"' + linkAttrs(l.url) + '>🍽 ' + esc(l.label) + ' ↗</a>');
+    });
+  } else {
+    /* Build the buttons from stores that ACTUALLY stock this product —
+       never from the card-offer winner, which may not sell it at all. */
+    var prod = findProduct(q);
+    var wanted = (it.where && it.where !== 'any') ? it.where : null;
+
+    if (prod){
+      var pl = priceCompare(prod);
+      var exactRows = pl.rows.filter(function(r){ return r.exact; });
+      if (wanted) exactRows = exactRows.filter(function(r){ return r.store.key === wanted; });
+
+      exactRows.slice(0, 2).forEach(function(r, i){
+        links.push('<a class="shopbtn' + (i === 0 ? ' primary' : '') + '" href="' + esc(r.url) + '"' + linkAttrs(r.url) + '>' +
+          '🛒 ' + esc(prod.name) + ' at ' + esc(r.store.name) + ' · AED ' + aedShort(r.pay) + ' ↗</a>');
+      });
+    }
+
+    /* nothing we can link to a live page — be honest, offer a search */
+    if (!links.length){
+      var key = wanted || (plan.best && plan.best.store ? plan.best.store.key : 'carrefour');
+      var su = searchLink(key, prod ? prod.name : q);
+      links.push('<a class="shopbtn primary" href="' + su + '"' + linkAttrs(su) + '>🔍 No linked product page — search ' + esc(storeByKey(key).name) + ' ↗</a>');
+    }
+  }
+  if (!links.length) return '';
+  return '<div class="shoprow">' + links.join('') + '</div>';
+}
+
+function bindListActions(){
+  Array.prototype.forEach.call($('listItems').querySelectorAll('[data-edit]'), function(b){
+    b.addEventListener('click', function(){ openItemModal(b.getAttribute('data-edit')); });
+  });
+  Array.prototype.forEach.call($('listItems').querySelectorAll('[data-del]'), function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-del');
+      state.list = state.list.filter(function(x){ return x.id !== id; });
+      saveList(); renderList(); toast('Removed from list');
+    });
+  });
+}
+
+function syncWhereOptions(catKey, keep){
+  var opts = WHERE_OPTIONS[catKey] || WHERE_OPTIONS.other;
+  var sel = $('i_where');
+  sel.innerHTML = Object.keys(opts).map(function(k){
+    return '<option value="' + k + '">' + esc(opts[k]) + '</option>';
+  }).join('');
+  if (keep && opts[keep]) sel.value = keep;
+}
+
+function openItemModal(id){
+  state.editingId = id || null;
+  var it = id ? state.list.filter(function(x){ return x.id === id; })[0] : null;
+  $('itemModalTitle').textContent = it ? 'Edit request' : 'Add something to buy';
+
+  var catKey = it ? it.cat : 'grocery';
+  Array.prototype.forEach.call($('i_cat').querySelectorAll('input'), function(r){ r.checked = (r.value === catKey); });
+  $('i_name').value = it ? it.name : '';
+  $('i_restaurant').value = it ? (it.restaurant || '') : '';
+  $('i_price').value = it ? it.price : '';
+  $('i_qty').value = it ? (it.qty || 1) : 1;
+  syncWhereOptions(catKey, it ? it.where : 'any');
+  updateItemFormForCat(catKey);
+  $('itemModalBack').classList.add('open');
+  setTimeout(function(){ try{ $('i_name').focus(); }catch(e){} }, 120);
+}
+
+function updateItemFormForCat(catKey){
+  var isFood = catKey === 'food';
+  $('i_rest_row').style.display = isFood ? '' : 'none';
+  $('i_name').placeholder = isFood ? 'e.g. Chicken biryani + drinks' : (catKey === 'household' ? 'e.g. Laundry detergent & tissues' : 'e.g. Milk, eggs & bread');
+  $('i_name_lbl').textContent = isFood ? 'What food?' : (catKey === 'household' ? 'Product name' : 'Item name');
+  $('i_where_lbl').textContent = isFood ? 'Order from' : 'Where from?';
+}
+
+/* ---------- Offers tab ---------- */
+function renderFilters(){
+  var el = $('storeFilters');
+  var html = '<button data-f="all"' + (state.storeFilter === 'all' ? ' class="on"' : '') + '>All stores</button>';
+  STORES.forEach(function(s){
+    html += '<button data-f="' + s.key + '"' + (state.storeFilter === s.key ? ' class="on"' : '') + '>' + esc(s.name) + '</button>';
+  });
+  el.innerHTML = html;
+  Array.prototype.forEach.call(el.querySelectorAll('button'), function(b){
+    b.addEventListener('click', function(){ state.storeFilter = b.getAttribute('data-f'); renderFilters(); renderOffers(); });
+  });
+}
+
+function offerCardHTML(o){
+  var st = storeByKey(o.store);
+  var status = offerStatus(o);
+  var pctTxt = o.variable ? 'VARIES' : (o.pct ? Math.round(o.pct*100) + '%' : (o.flat ? 'AED ' + o.flat : 'INFO'));
+  var bigBadge = 'pctbadge' + (o.variable ? ' var' : ((o.pct && o.pct >= 0.5 && !o.variable) || o.big ? ' big' : ''));
+  var tags = '';
+  if (status === 'expired') tags += '<span class="tag red">expired ' + esc(o.till) + '</span>';
+  else if (status === 'upcoming') tags += '<span class="tag blue">starts ' + esc(o.from) + '</span>';
+  else if (o.till) tags += '<span class="tag green">till ' + esc(o.till) + '</span>';
+  if (o.days && o.days.length) tags += '<span class="tag red">' + esc(dayLabel(o)) + ' only</span>';
+  if (o.once) tags += '<span class="tag">one-time</span>';
+  if (o.min) tags += '<span class="tag">min AED ' + o.min + '</span>';
+  if (o.cap) tags += '<span class="tag">cap AED ' + o.cap + '</span>';
+  if (o.card !== 'any'){ var c = cardById(o.card); tags += '<span class="tag' + (state.wallet[o.card] ? ' green' : '') + '">' + esc(c ? c.bank : o.card) + (state.wallet[o.card] ? ' ✓' : ' — not in wallet') + '</span>'; }
+  else tags += '<span class="tag">any card</span>';
+
+  var codeBar = '';
+  if (o.code){
+    codeBar = '<div class="codebar"><span class="code">' + esc(o.code) + '</span>' +
+      (o.code.indexOf(' ') === -1 ? '<button data-copy="' + esc(o.code) + '">Copy</button>' : '<span class="tag">see notes</span>') +
+      '</div>';
+  }
+  return '<div class="offer">' +
+    '<div class="toprow">' +
+      '<div><div class="who">' + esc(st.name) + ' · ' + esc(o.cat || '') + '</div>' +
+      '<div class="deal">' + esc(o.title) + '</div></div>' +
+      '<div class="' + bigBadge + '">' + pctTxt + '</div>' +
+    '</div>' +
+    '<div class="tags">' + tags + '</div>' +
+    codeBar +
+    (o.notes ? '<details class="more"><summary>Terms &amp; fine print</summary><div class="notes">' + esc(o.notes) + '</div>' +
+      (o.src ? '<div class="src">Source: ' + esc(o.src) + ' · seeded 3 Dec 2026</div>' : '') + '</details>' : '') +
+    (o.link && o.link.indexOf('http') === 0 ? '<a class="srclink" href="' + o.link + '"' + linkAttrs(o.link) + '>Open official offer page</a>' : '');
+}
+function bindCopy(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-copy]'), function(b){
+    b.addEventListener('click', function(ev){ ev.preventDefault(); copyCode(b.getAttribute('data-copy')); });
+  });
+}
+
+function renderOffers(){
+  var el = $('offerList');
+  var q = state.query.toLowerCase().trim();
+  var list = allOffers().filter(function(o){
+    if (state.storeFilter !== 'all' && o.store !== state.storeFilter) return false;
+    if (o.variable) return false;
+    if (q){
+      var hay = (o.title + ' ' + o.notes + ' ' + (o.code||'') + ' ' + storeByKey(o.store).name + ' ' + dayLabel(o) + ' ' + (o.cat||'')).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }).slice();
+  /* active first, then expired */
+  list.sort(function(a,b){
+    var sa = offerStatus(a) === 'active' ? 0 : 1;
+    var sb = offerStatus(b) === 'active' ? 0 : 1;
+    if (sa !== sb) return sa - sb;
+    return (b.pct || 0) - (a.pct || 0);
+  });
+  if (!list.length){ el.innerHTML = '<div class="empty">Nothing matches that search. Try “Lulu”, “Thursday”, “20%”…</div>'; return; }
+  el.innerHTML = list.map(offerCardHTML).join('');
+  bindCopy(el);
+
+  /* big deals */
+  var bigs = allOffers().filter(function(o){ return o.variable || o.big || (o.pct && o.pct >= 0.5); });
+  var bel = $('bigDeals');
+  if (!bigs.length){ bel.innerHTML = '<div class="empty">New big catalogs appear mid-week — add one manually when you spot it.</div>'; }
+  else { bel.innerHTML = bigs.map(offerCardHTML).join(''); bindCopy(bel); }
+}
+
+/* ---------- Cards tab ---------- */
+function renderCards(){
+  var el = $('cardsList');
+  el.innerHTML = CARDS.map(function(c){
+    var on = !!state.wallet[c.id];
+    var rateTxt = c.grocery ? Math.round(c.grocery*100) + '% groceries' : (c.id === 'enbd' ? 'up to 20% noon credits' : 'day offers');
+    var capTxt = c.groceryCap ? 'cap AED ' + c.groceryCap + '/mo' : (c.grocery ? 'no cap' : '');
+    var spend = state.spend[c.id] || 0;
+    var remainTxt = '';
+    if (c.groceryCap){
+      var left = Math.max(c.groceryCap - Math.min(spend, c.groceryCap), 0);
+      remainTxt = 'Cashback left this month: <b>AED ' + aedShort(left) + '</b> of AED ' + c.groceryCap;
+    }
+    return '<div class="carditem">' +
+      '<div class="cardhead">' +
+        '<div class="banktile" style="background:' + c.color + '">' + esc(c.bank.slice(0,4)) + '</div>' +
+        '<div class="nm"><b>' + esc(c.name) + '</b><span>' + esc(c.extras ? c.extras.slice(0, 58) : '') + (c.extras && c.extras.length > 58 ? '…' : '') + '</span></div>' +
+        '<label class="switch"><input type="checkbox" data-card="' + c.id + '"' + (on ? ' checked' : '') + '><span class="sl"></span></label>' +
+      '</div>' +
+      '<div class="cardbody">' +
+        '<span class="rate">' + esc(rateTxt) + (capTxt ? ' · ' + esc(capTxt) : '') + '</span>' +
+        (c.minMonthly ? '<span class="tag">needs AED ' + c.minMonthly.toLocaleString('en-AE') + ' monthly spend</span>' : '') +
+        '<div style="margin-top:8px">' + esc(c.notes) + '</div>' +
+        (c.groceryCap ? '<div class="capbox">Spent on groceries so far this month: <input type="number" min="0" step="50" data-spend="' + c.id + '" value="' + (state.spend[c.id] || '') + '" placeholder="0"> <span>' + remainTxt + '</span></div>' : '') +
+        (c.url ? '<a class="srclink" href="' + c.url + '"' + linkAttrs(c.url) + '>See this card’s live offers</a>' : '') +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  Array.prototype.forEach.call(el.querySelectorAll('[data-card]'), function(inp){
+    inp.addEventListener('change', function(){
+      state.wallet[inp.getAttribute('data-card')] = inp.checked;
+      saveWallet();
+      renderWalletChips(); renderBest(); renderResults(); renderTodayStrip(); renderOffers();
+      toast(inp.checked ? 'Card added to wallet' : 'Card removed');
+    });
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-spend]'), function(inp){
+    inp.addEventListener('input', function(){
+      state.spend[inp.getAttribute('data-spend')] = Number(inp.value) || 0;
+      saveSpend();
+      renderBest(); renderResults();
+    });
+  });
+}
+
+/* ---------- Codes tab ---------- */
+function renderCodes(){
+  var el = $('codesList');
+  var seen = {};
+  var rows = [];
+  allOffers().forEach(function(o){
+    if (o.code && o.code.indexOf(' ') === -1 && !seen[o.code]){
+      seen[o.code] = true;
+      rows.push(o);
+    }
+  });
+  if (!rows.length){ el.innerHTML = '<div class="empty">No codes saved yet.</div>'; return; }
+  rows.sort(function(a,b){ return (offerStatus(a)==='active'?0:1) - (offerStatus(b)==='active'?0:1); });
+  el.innerHTML = rows.map(function(o){
+    var st = storeByKey(o.store);
+    var status = offerStatus(o);
+    var tagTxt = status === 'expired' ? ' · ⚠ expired — ask for fresh code' : (o.days && o.days.length ? ' · ' + dayLabel(o) + ' only' : ' · valid till ' + (o.till || '—'));
+    return '<div class="codecard">' +
+      '<div class="codeticket">🎟️</div>' +
+      '<div class="info"><div class="c">' + esc(o.code) + '</div>' +
+      '<div class="d">' + esc(st.name) + ' — ' + esc(o.title) + esc(tagTxt) + '</div></div>' +
+      '<button data-copy="' + esc(o.code) + '">Copy</button>' +
+    '</div>';
+  }).join('');
+  bindCopy(el);
+
+  var cl = $('customList');
+  $('customCount').textContent = state.custom.length ? state.custom.length + ' saved' : 'none yet';
+  if (!state.custom.length){
+    cl.innerHTML = '<div class="empty">Tap “Add a code I found” when a new offer appears — it joins the comparison instantly.</div>';
+  } else {
+    cl.innerHTML = state.custom.map(function(o){
+      var st = storeByKey(o.store);
+      return '<div class="codecard">' +
+        '<div class="codeticket">⭐</div>' +
+        '<div class="info"><div class="c" style="font-family:inherit;letter-spacing:0;font-size:13.5px">' + esc(o.title) + '</div>' +
+        '<div class="d">' + esc(st.name) + (o.code ? ' · code ' + esc(o.code) : '') + ' · ' + (o.variable ? 'info only' : (o.pct ? Math.round(o.pct*100)+'%' : 'AED '+o.flat)) + '</div></div>' +
+        '<button data-del="' + esc(o.id) + '">Remove</button>' +
+      '</div>';
+    }).join('');
+    Array.prototype.forEach.call(cl.querySelectorAll('[data-del]'), function(b){
+      b.addEventListener('click', function(){
+        state.custom = state.custom.filter(function(x){ return x.id !== b.getAttribute('data-del'); });
+        saveCustom(); renderCodes(); renderOffers(); renderBest(); renderResults(); renderCards();
+        toast('Removed');
+      });
+    });
+  }
+}
+
+/* =====================================================================
+   INTERACTIONS
+   ===================================================================== */
+function switchTab(t){
+  state.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('.tabpane'), function(p){
+    p.classList.toggle('active', p.id === 'tab-' + t);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.tabbtn'), function(b){
+    b.classList.toggle('on', b.getAttribute('data-tab') === t);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (t === 'results') renderSearchResults();
+  if (t === 'offers') renderOffers();
+  if (t === 'cards') renderCards();
+  if (t === 'codes') renderCodes();
+}
+
+function bindGlobal(){
+  Array.prototype.forEach.call(document.querySelectorAll('.tabbtn'), function(b){
+    b.addEventListener('click', function(){ switchTab(b.getAttribute('data-tab')); });
+  });
+  var ew = $('editWallet');
+  if (ew) ew.addEventListener('click', function(){ switchTab('cards'); });
+
+  /* ---------- search ---------- */
+  var qEl = $('q');
+  qEl.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      addSearchTerm(qEl.value);
+    }
+  });
+  qEl.addEventListener('input', function(){
+    var v = qEl.value.trim();
+    if (v.length < 2){ renderSuggestionChips(); return; }
+    var el = $('sugg');
+    var exact = findProduct(v);
+    var seen = {};
+    var hits = [];
+    CATALOG.concat(DISHES).forEach(function(p){
+      var n = normalise(p.name);
+      var aliases = (VARIANTS[p.id] || []).join(' ');
+      if ((n.indexOf(normalise(v)) !== -1 || aliases.indexOf(normalise(v)) !== -1) && !seen[p.id]){
+        seen[p.id] = 1; hits.push(p);
+      }
+    });
+    hits = hits.slice(0, 4);
+
+    var btns = hits.map(function(p){
+      return '<button data-pick="' + p.id + '">' + p.icon + ' ' + esc(p.name) + '</button>';
+    });
+    /* always let her add whatever she actually typed */
+    if (!exact){
+      btns.unshift('<button data-addfree="1">＋ Add “' + esc(v) + '”</button>');
+    }
+    if (btns.length){ el.innerHTML = btns.join(''); }
+    else { renderSuggestionChips(); }
+    Array.prototype.forEach.call(el.querySelectorAll('[data-pick]'), function(b){
+      b.addEventListener('click', function(){
+        var prod = CATALOG.concat(DISHES).filter(function(x){ return x.id === b.getAttribute('data-pick'); })[0];
+        if (prod) addSearchTerm(prod.name);
+      });
+    });
+    Array.prototype.forEach.call(el.querySelectorAll('[data-addfree]'), function(b){
+      b.addEventListener('click', function(){ addSearchTerm(v); });
+    });
+  });
+  $('addProd').addEventListener('click', function(){
+    if (qEl.value.trim()){ addSearchTerm(qEl.value); }
+    qEl.focus();
+  });
+
+  $('search').addEventListener('input', function(e){
+    state.query = e.target.value;
+    renderOffers();
+  });
+
+  /* modal */
+  var mb = $('modalback');
+  function openModal(){
+    var sel = $('f_store');
+    sel.innerHTML = STORES.map(function(s){ return '<option value="' + s.key + '">' + esc(s.name) + '</option>'; }).join('');
+    var cs = $('f_card');
+    cs.innerHTML = '<option value="any">Any card</option>' + CARDS.map(function(c){ return '<option value="' + c.id + '">' + esc(c.bank + ' — ' + c.name) + '</option>'; }).join('');
+    mb.classList.add('open');
+  }
+  function closeModal(){ mb.classList.remove('open'); }
+  $('addOfferBtn').addEventListener('click', openModal);
+  $('addCodeBtn').addEventListener('click', openModal);
+  $('f_cancel').addEventListener('click', closeModal);
+  mb.addEventListener('click', function(e){ if (e.target === mb) closeModal(); });
+
+  $('f_save').addEventListener('click', function(){
+    var title = $('f_title').value.trim();
+    if (!title){ toast('Give the offer a title first'); return; }
+    var type = $('f_type').value;
+    var val = Number($('f_value').value) || 0;
+    var days = [];
+    Array.prototype.forEach.call($('f_days').querySelectorAll('input:checked'), function(i){ days.push(Number(i.value)); });
+    var o = {
+      id: 'custom-' + Date.now(),
+      store: $('f_store').value,
+      card: $('f_card').value,
+      title: title,
+      cat: 'Custom',
+      code: $('f_code').value.trim().toUpperCase(),
+      min: Number($('f_min').value) || 0,
+      cap: Number($('f_cap').value) || 0,
+      from: $('f_from').value || '',
+      till: $('f_till').value || '',
+      days: days,
+      notes: $('f_notes').value.trim(),
+      src: 'Added by me',
+      custom: true
+    };
+    if (type === 'pct'){ o.pct = val/100; }
+    else if (type === 'flat'){ o.flat = val; }
+    else { o.variable = true; }
+    if (!o.pct && !o.flat && type !== 'info'){ toast('Enter a percent or AED value'); return; }
+    state.custom.unshift(o);
+    saveCustom();
+    closeModal();
+    ['f_title','f_value','f_min','f_cap','f_code','f_from','f_till','f_notes'].forEach(function(id){ $(id).value = ''; });
+    Array.prototype.forEach.call($('f_days').querySelectorAll('input'), function(i){ i.checked = false; });
+    renderAll();
+    toast('Added — it’s in the comparison now');
+  });
+
+  $('resetAll').addEventListener('click', function(){
+    state.wallet = JSON.parse(JSON.stringify(DEFAULT_WALLET));
+    state.custom = [];
+    state.spend = {};
+    state.amount = 250;
+    state.list = JSON.parse(JSON.stringify(STARTER_LIST));
+    store.del('bw_list');
+    store.set('bw_list_seeded', true);
+    $('amount').value = 250;
+    saveWallet(); saveCustom(); saveSpend(); saveAmount(); saveList();
+    renderAll();
+    toast('Reset to seeded data');
+  });
+}
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+function renderAll(){
+  renderDate();
+  renderBest();
+  renderWalletChips();
+  renderSuggestionChips();
+  renderTray();
+  renderSearchResults();
+  renderResults();
+  renderTodayStrip();
+  renderFilters();
+  renderOffers();
+  renderCards();
+  renderCodes();
+}
+
+/* re-run everything after the live prices land */
+window.__reRender = function(){
+  try {
+    renderSearchResults();
+    renderResults();
+    if (typeof renderTray === 'function') renderTray();
+  } catch(e){}
+};
+
+bindGlobal();
+renderAll();
+
+/* pull live prices in the background, then refresh the screen */
+loadLivePrices().then(function(ok){
+  if (ok) window.__reRender();
+  /* and re-read every 5 minutes, so a phone left open stays current */
+  setInterval(function(){
+    loadLivePrices().then(function(){ window.__reRender(); });
+  }, 5 * 60 * 1000);
+});
+
+</script>
+</body>
+</html>
