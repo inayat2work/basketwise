@@ -1060,28 +1060,61 @@ function appLink(url, pkg){
    list and the age badge tells the truth.                              */
 var LIVE = { updated: null, prices: {} };
 
-/* the scheduled job writes prices.json at the top of the repo (README);
-   live/prices.json is also accepted, so either layout works */
-var LIVE_FEEDS = ['prices.json', 'live/prices.json'];
+/* The scheduled job writes prices.json at the top of the repo.
+   We try three places, in order, and use the first one that answers:
+     1. prices.json        - on this site (fastest, same-origin)
+     2. live/prices.json   - the older folder layout
+     3. the raw file on GitHub - always current, even if this site's own
+        rebuild is throttled or still running. It sends ACAO *, so the
+        phone is allowed to read it. */
+var LIVE_FEEDS = [
+  'prices.json',
+  'live/prices.json',
+  'https://raw.githubusercontent.com/inayat2work/basketwise/main/prices.json'
+];
+
+/* try one feed; resolve to the parsed feed or null */
+function fetchFeed(url){
+  var bust = 'v=' + Math.floor(Date.now() / 60000);
+  var full = url + (url.indexOf('?') === -1 ? '?' : '&') + bust;
+  return fetch(full, { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('no feed'); return r.json(); })
+    .then(function(j){ return (j && j.prices) ? j : null; })
+    .catch(function(){ return null; });
+}
+
+/* does this address exist? A quiet check, so a missing optional file
+   does not paint red errors in the browser console. A HEAD returns 405
+   on some servers, which means "exists but not this way", so read one
+   byte instead. */
+function feedExists(url){
+  var bust = 'v=' + Math.floor(Date.now() / 60000);
+  var full = url + (url.indexOf('?') === -1 ? '?' : '&') + bust;
+  return fetch(full, { cache: 'no-store', headers: { Range: 'bytes=0-0' } })
+    .then(function(r){ return r.ok || r.status === 206 || r.status === 405; })
+    .catch(function(){ return false; });
+}
 
 function loadLivePrices(){
-  var i = 0;
-  function next(){
-    if (i >= LIVE_FEEDS.length) return Promise.reject(new Error('no feed'));
-    /* the ?v= stamp dodges the phone's cache so a fresh figure shows up */
-    var url = LIVE_FEEDS[i++] + '?v=' + Math.floor(Date.now() / 60000);
-    return fetch(url, { cache: 'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error('no feed'); return r.json(); })
-      .catch(next);
-  }
-  return next()
-    .then(function(j){
-      if (!j || !j.prices) throw new Error('bad feed');
-      LIVE = j;
-      applyLivePrices();
-      return true;
-    })
-    .catch(function(){ return false; });   /* silent: built-in prices still work */
+  /* Ask the local copy and the GitHub copy at the same time, then keep
+     whichever was updated more recently. The local file is faster but can
+     lag while GitHub Pages is still rebuilding; the GitHub copy is always
+     current. Either one is better than the built-in list. */
+  var local = feedExists(LIVE_FEEDS[0]).then(function(has){
+    return has ? fetchFeed(LIVE_FEEDS[0]) : fetchFeed(LIVE_FEEDS[1]);
+  });
+  var remote = fetchFeed(LIVE_FEEDS[2]);
+
+  return Promise.all([local, remote]).then(function(res){
+    var a = res[0], b = res[1];
+    var best = a;
+    if (!best) best = b;
+    else if (b && String(b.updated || '') > String(a.updated || '')) best = b;
+    if (!best) return false;
+    LIVE = best;
+    applyLivePrices();
+    return true;
+  }).catch(function(){ return false; });
 }
 
 /* overwrite catalogue prices with the live ones, where we have them */
@@ -2599,5 +2632,5 @@ loadLivePrices().then(function(ok){
 });
 
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a644c9fca856769e',t:'MTc5NjMyNDE2Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a644c9fca856769e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a644e2132e2e8a0d',t:'MTc5NjMyNTE0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a644e2132e2e8a0d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
