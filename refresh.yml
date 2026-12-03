@@ -1,12 +1,14 @@
 name: Refresh prices
 
+# Runs the price reader on GitHub's own machines, every 5 minutes.
+# It commits prices.json back to this repo; the website then serves it.
 on:
   schedule:
-    - cron: '*/10 * * * *'      # every 10 minutes (UTC)
-  workflow_dispatch:            # and on demand from the Actions tab
+    - cron: '*/5 * * * *'      # every 5 min (GitHub may run it a few minutes late)
+  workflow_dispatch:           # "Run workflow" button in the Actions tab
 
 permissions:
-  contents: write
+  contents: write              # needed so the job can commit prices.json
 
 concurrency:
   group: refresh
@@ -23,13 +25,13 @@ jobs:
           node-version: '20'
 
       - name: Read the live prices
-        run: node tools/refresh.js
+        run: node refresh.js
 
       - name: Commit the new prices
         run: |
           git config user.name  "BasketWise bot"
           git config user.email "bot@users.noreply.github.com"
-          git add live/prices.json
+          git add prices.json
           if git diff --staged --quiet; then
             echo "No change this run."
           else
