@@ -12,7 +12,7 @@ const HERE = __dirname;
 /* the repo root is this file's folder if index.html is beside it,
    otherwise one level up (the tools/ case) */
 const ROOT = fs.existsSync(path.join(HERE, 'index.html')) ? HERE : path.join(HERE, '..');
-const OUT  = path.join(ROOT, 'live', 'prices.json');
+const OUT  = path.join(ROOT, 'prices.json');   /* top of the repo, where the app looks */
 const UA   = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 /* ---- 1. pull the product list out of the app itself ---- */
