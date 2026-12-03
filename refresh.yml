@@ -1,0 +1,38 @@
+name: Refresh prices
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'      # every 10 minutes (UTC)
+  workflow_dispatch:            # and on demand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Read the live prices
+        run: node tools/refresh.js
+
+      - name: Commit the new prices
+        run: |
+          git config user.name  "BasketWise bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live/prices.json
+          if git diff --staged --quiet; then
+            echo "No change this run."
+          else
+            git commit -m "prices: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
