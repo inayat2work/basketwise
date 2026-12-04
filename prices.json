@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:17:57.146Z",
+ "updated": "2026-12-04T09:56:12.096Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -75,7 +75,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
   },
   "rice_mahin|lulu": {
-   "price": 24.95,
+   "price": 19.95,
    "name": "Mahin Basmati Rice 5 kg",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
@@ -99,7 +99,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
   },
   "oil_rahaf15|lulu": {
-   "price": 13.9,
+   "price": 14.5,
    "name": "Rahaf Sunflower Oil 1.5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"
@@ -111,7 +111,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
   },
   "oil_lulu4|lulu": {
-   "price": 39.9,
+   "price": 48.9,
    "name": "LuLu Sunflower Oil 4 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"
@@ -153,7 +153,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"
   },
   "rice5|lulu": {
-   "price": 24.95,
+   "price": 19.95,
    "name": "Basmati rice 5 kg",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
