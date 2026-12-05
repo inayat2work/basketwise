@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:51:33.270Z",
+ "updated": "2026-12-05T01:29:00.153Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -93,7 +93,7 @@
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
   },
   "oil_lulu5|lulu": {
-   "price": 58.9,
+   "price": 43.9,
    "name": "LuLu Sunflower Oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
@@ -111,7 +111,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
   },
   "oil_lulu4|lulu": {
-   "price": 48.9,
+   "price": 39.9,
    "name": "LuLu Sunflower Oil 4 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"
@@ -201,7 +201,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
   },
   "oil5|lulu": {
-   "price": 58.9,
+   "price": 43.9,
    "name": "Sunflower oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
