@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T17:02:55.360Z",
+ "updated": "2026-12-06T23:17:14.389Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -87,7 +87,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/"
   },
   "rice_daawat5|noonminutes": {
-   "price": 28.7,
+   "price": 30.2,
    "name": "Daawat Devaaya Basmati Rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
@@ -105,7 +105,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"
   },
   "oil_sunking15|lulu": {
-   "price": 13.9,
+   "price": 18.5,
    "name": "Sun King Sunflower Oil 1.5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
@@ -147,7 +147,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"
   },
   "tis_kleenex|lulu": {
-   "price": 12.9,
+   "price": 22.4,
    "name": "Kleenex Facial Tissue 5 x 170",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"
@@ -159,7 +159,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
   },
   "rice5|noonminutes": {
-   "price": 28.7,
+   "price": 30.2,
    "name": "Basmati rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
