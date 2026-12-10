@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T05:19:19.745Z",
+ "updated": "2026-12-10T21:05:16.531Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -129,7 +129,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/alyoum-fresh-chicken-breast-fillet-500-g/p/2108937/?convtobuom=1"
   },
   "chick_khazna|lulu": {
-   "price": 26.5,
+   "price": 29.95,
    "name": "Al Khazna Chicken Breast 500 g",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-khazna-fresh-chicken-breast-boneless-500-g/p/441489/?convtobuom=1"
