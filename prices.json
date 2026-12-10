@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T14:41:53.844Z",
+ "updated": "2026-12-10T05:19:19.745Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
-   "price": 14.9,
+   "price": 18.95,
    "name": "Al Tamam Medium White Eggs 30 pcs",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
@@ -165,7 +165,7 @@
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
   },
   "eggs30|lulu": {
-   "price": 14.9,
+   "price": 18.95,
    "name": "Eggs, tray of 30",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
