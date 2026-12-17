@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T20:08:22.659Z",
+ "updated": "2026-12-17T23:38:41.877Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -99,7 +99,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
   },
   "oil_rahaf15|lulu": {
-   "price": 14.5,
+   "price": 21.9,
    "name": "Rahaf Sunflower Oil 1.5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"
@@ -129,7 +129,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/alyoum-fresh-chicken-breast-fillet-500-g/p/2108937/?convtobuom=1"
   },
   "chick_khazna|lulu": {
-   "price": 27.5,
+   "price": 26.5,
    "name": "Al Khazna Chicken Breast 500 g",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-khazna-fresh-chicken-breast-boneless-500-g/p/441489/?convtobuom=1"
