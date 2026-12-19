@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T02:42:05.597Z",
+ "updated": "2026-12-19T08:40:34.538Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -69,7 +69,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk_alm4|lulu": {
-   "price": 14.95,
+   "price": 11.99,
    "name": "Almarai Long Life Milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
@@ -87,7 +87,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/"
   },
   "rice_daawat5|noonminutes": {
-   "price": 29.6,
+   "price": 30.2,
    "name": "Daawat Devaaya Basmati Rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
@@ -159,7 +159,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
   },
   "rice5|noonminutes": {
-   "price": 29.6,
+   "price": 30.2,
    "name": "Basmati rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
@@ -195,7 +195,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk4|lulu": {
-   "price": 14.95,
+   "price": 11.99,
    "name": "Long life milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
