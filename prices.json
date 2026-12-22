@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T15:49:56.638Z",
+ "updated": "2026-12-22T21:09:00.695Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -87,7 +87,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/"
   },
   "rice_daawat5|noonminutes": {
-   "price": 30.2,
+   "price": 36,
    "name": "Daawat Devaaya Basmati Rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
@@ -111,7 +111,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
   },
   "oil_lulu4|lulu": {
-   "price": 39.9,
+   "price": 48.9,
    "name": "LuLu Sunflower Oil 4 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"
@@ -159,7 +159,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
   },
   "rice5|noonminutes": {
-   "price": 30.2,
+   "price": 36,
    "name": "Basmati rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
