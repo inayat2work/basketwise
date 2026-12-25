@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T14:42:27.522Z",
+ "updated": "2026-12-25T20:14:40.826Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -9,7 +9,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
   },
   "egg_fadeel|lulu": {
-   "price": 17.95,
+   "price": 16.5,
    "name": "Al Fadeel Medium White Eggs 30 pcs",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-fadeel-white-eggs-medium-30-pcs/p/1930245/"
@@ -69,7 +69,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk_alm4|lulu": {
-   "price": 11.99,
+   "price": 17.95,
    "name": "Almarai Long Life Milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
@@ -147,7 +147,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"
   },
   "tis_kleenex|lulu": {
-   "price": 22.4,
+   "price": 10.2,
    "name": "Kleenex Facial Tissue 5 x 170",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"
@@ -195,7 +195,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk4|lulu": {
-   "price": 11.99,
+   "price": 17.95,
    "name": "Long life milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
