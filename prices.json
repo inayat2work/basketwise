@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:13:41.831Z",
+ "updated": "2026-12-26T06:09:19.076Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -69,7 +69,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk_alm4|lulu": {
-   "price": 17.95,
+   "price": 14.95,
    "name": "Almarai Long Life Milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
@@ -93,7 +93,7 @@
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
   },
   "oil_lulu5|lulu": {
-   "price": 43.9,
+   "price": 42.9,
    "name": "LuLu Sunflower Oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
@@ -111,7 +111,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
   },
   "oil_lulu4|lulu": {
-   "price": 48.9,
+   "price": 35.5,
    "name": "LuLu Sunflower Oil 4 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-4-litres/p/1931228/"
@@ -141,13 +141,13 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"
   },
   "tis_scott|lulu": {
-   "price": 17.45,
+   "price": 12.9,
    "name": "Scott Facial Tissue 5 x 190",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"
   },
   "tis_kleenex|lulu": {
-   "price": 10.2,
+   "price": 22.4,
    "name": "Kleenex Facial Tissue 5 x 170",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/kleenex-home-decor-facial-tissue-2ply-value-pack-5-170-sheets/p/1757694/"
@@ -195,13 +195,13 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk4|lulu": {
-   "price": 17.95,
+   "price": 14.95,
    "name": "Long life milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
   },
   "oil5|lulu": {
-   "price": 43.9,
+   "price": 42.9,
    "name": "Sunflower oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
