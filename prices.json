@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:10:49.526Z",
+ "updated": "2026-12-31T22:41:32.018Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -9,13 +9,13 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/al-tamam-white-eggs-medium-30-pcs/p/1654445/"
   },
   "egg_fadeel|lulu": {
-   "price": 16.5,
+   "price": 17.95,
    "name": "Al Fadeel Medium White Eggs 30 pcs",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-fadeel-white-eggs-medium-30-pcs/p/1930245/"
   },
   "egg_balad|lulu": {
-   "price": 17.5,
+   "price": 20.5,
    "name": "Al Balad Indian White Eggs 30 pcs",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-balad-indian-fresh-white-eggs-30-pcs/p/1949024/"
@@ -69,7 +69,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk_alm4|lulu": {
-   "price": 14.95,
+   "price": 15.55,
    "name": "Almarai Long Life Milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
@@ -93,7 +93,7 @@
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
   },
   "oil_lulu5|lulu": {
-   "price": 42.9,
+   "price": 58.9,
    "name": "LuLu Sunflower Oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
@@ -105,7 +105,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/rahaf-sunflower-oil-15-litres/p/1984139-ea/?convtobuom=1"
   },
   "oil_sunking15|lulu": {
-   "price": 14.9,
+   "price": 18.5,
    "name": "Sun King Sunflower Oil 1.5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/sun-king-sunflower-oil-1-5-litres/p/2277899/"
@@ -129,7 +129,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/alyoum-fresh-chicken-breast-fillet-500-g/p/2108937/?convtobuom=1"
   },
   "chick_khazna|lulu": {
-   "price": 26.5,
+   "price": 29.95,
    "name": "Al Khazna Chicken Breast 500 g",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-khazna-fresh-chicken-breast-boneless-500-g/p/441489/?convtobuom=1"
@@ -141,7 +141,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/home-mate-facial-tissue-2ply-5-150-sheets/p/2121575/"
   },
   "tis_scott|lulu": {
-   "price": 12.9,
+   "price": 17.45,
    "name": "Scott Facial Tissue 5 x 190",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/scott-facial-tissue-2ply-value-pack-5-x-190-sheets/p/2361127/"
@@ -195,13 +195,13 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/hayatna-full-cream-long-life-milk-1-litre/p/1986238-ea/?convtobuom=1"
   },
   "ulmilk4|lulu": {
-   "price": 14.95,
+   "price": 15.55,
    "name": "Long life milk 4 x 1 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/almarai-full-fat-long-life-milk-1-litre/p/943568-ea/?convtobuom=4"
   },
   "oil5|lulu": {
-   "price": 42.9,
+   "price": 58.9,
    "name": "Sunflower oil 5 L",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/lulu-sunflower-oil-5-litres/p/411985/"
