@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:00:10.995Z",
+ "updated": "2027-01-02T00:36:39.313Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -15,7 +15,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/al-fadeel-white-eggs-medium-30-pcs/p/1930245/"
   },
   "egg_balad|lulu": {
-   "price": 20.5,
+   "price": 18.25,
    "name": "Al Balad Indian White Eggs 30 pcs",
    "store": "lulu",
    "url": "https://gcc.luluhypermarket.com/en-ae/al-balad-indian-fresh-white-eggs-30-pcs/p/1949024/"
