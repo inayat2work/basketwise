@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T07:08:34.978Z",
+ "updated": "2027-01-02T14:28:33.103Z",
  "note": "Live prices read from each store product page.",
  "prices": {
   "egg_tamam|lulu": {
@@ -87,7 +87,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/daawat-devaaya-basmati-rice-value-pack-5-kg/p/945373/"
   },
   "rice_daawat5|noonminutes": {
-   "price": 31.35,
+   "price": 30.05,
    "name": "Daawat Devaaya Basmati Rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
@@ -159,7 +159,7 @@
    "url": "https://gcc.luluhypermarket.com/en-ae/mahin-basmati-rice-value-pack-5-kg/p/1871628/"
   },
   "rice5|noonminutes": {
-   "price": 31.35,
+   "price": 30.05,
    "name": "Basmati rice 5 kg",
    "store": "noonminutes",
    "url": "https://minutes.noon.com/uae-en/now-product/Z3F4EDC5CD32165B026B9Z-1/"
